@@ -28,6 +28,9 @@ jobs:
       - name: Soát lỗ hổng gói PHP
         run: composer audit
 
+      - name: Tạo file môi trường kiểm thử
+        run: cp .env.example .env && php artisan key:generate
+
       - name: Test Laravel
         run: php artisan test
 
