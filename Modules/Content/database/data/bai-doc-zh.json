@@ -1,0 +1,708 @@
+[
+ {
+  "slug": "gia-dinh",
+  "level": "HSK1",
+  "title": "我的家",
+  "passage": "我叫小明，今年十岁。我家有四口人：爸爸、妈妈、姐姐和我。爸爸是老师，妈妈是医生。姐姐是大学生。我爱我的家。",
+  "reading": "Wǒ jiào Xiǎomíng, jīnnián shí suì. Wǒ jiā yǒu sì kǒu rén: bàba, māma, jiějie hé wǒ. Bàba shì lǎoshī, māma shì yīshēng. Jiějie shì dàxuéshēng. Wǒ ài wǒ de jiā.",
+  "translationVi": "Mình tên Tiểu Minh, năm nay mười tuổi. Nhà mình có bốn người: bố, mẹ, chị gái và mình. Bố là giáo viên, mẹ là bác sĩ. Chị là sinh viên. Mình yêu gia đình mình.",
+  "questions": [
+   {
+    "prompt": "Nhà Tiểu Minh có mấy người?",
+    "options": [
+     "Ba người",
+     "Năm người",
+     "Bốn người",
+     "Sáu người"
+    ],
+    "answerIndex": 2
+   },
+   {
+    "prompt": "Mẹ của Tiểu Minh làm nghề gì?",
+    "options": [
+     "Giáo viên",
+     "Bác sĩ",
+     "Sinh viên",
+     "Đầu bếp"
+    ],
+    "answerIndex": 1
+   },
+   {
+    "prompt": "Ai là sinh viên?",
+    "options": [
+     "Tiểu Minh",
+     "Bố",
+     "Mẹ",
+     "Chị gái"
+    ],
+    "answerIndex": 3
+   }
+  ],
+  "glossary": [
+   {
+    "term": "口",
+    "meaningVi": "lượng từ đếm người trong nhà"
+   },
+   {
+    "term": "医生",
+    "meaningVi": "bác sĩ"
+   },
+   {
+    "term": "大学生",
+    "meaningVi": "sinh viên"
+   }
+  ]
+ },
+ {
+  "slug": "mua-trai-cay",
+  "level": "HSK1",
+  "title": "买水果",
+  "passage": "今天是星期六。上午我和妈妈去商店买水果。苹果五块钱一斤，我们买了两斤。妈妈还想买茶，但是商店没有茶。中午我们回家吃饭。",
+  "reading": "Jīntiān shì xīngqīliù. Shàngwǔ wǒ hé māma qù shāngdiàn mǎi shuǐguǒ. Píngguǒ wǔ kuài qián yì jīn, wǒmen mǎi le liǎng jīn. Māma hái xiǎng mǎi chá, dànshì shāngdiàn méiyǒu chá. Zhōngwǔ wǒmen huí jiā chī fàn.",
+  "translationVi": "Hôm nay là thứ Bảy. Buổi sáng mình và mẹ đi cửa hàng mua trái cây. Táo năm tệ một cân, hai mẹ con mua hai cân. Mẹ còn muốn mua trà nhưng cửa hàng không có. Buổi trưa hai mẹ con về nhà ăn cơm.",
+  "questions": [
+   {
+    "prompt": "Hai mẹ con trả bao nhiêu tiền táo?",
+    "options": [
+     "Năm tệ",
+     "Mười tệ",
+     "Hai tệ",
+     "Bảy tệ"
+    ],
+    "answerIndex": 1
+   },
+   {
+    "prompt": "Cửa hàng không có gì?",
+    "options": [
+     "Táo",
+     "Trái cây",
+     "Trà",
+     "Cơm"
+    ],
+    "answerIndex": 2
+   },
+   {
+    "prompt": "Họ đi cửa hàng khi nào?",
+    "options": [
+     "Trưa thứ Bảy",
+     "Sáng thứ Bảy",
+     "Sáng Chủ nhật",
+     "Tối thứ Sáu"
+    ],
+    "answerIndex": 1
+   }
+  ],
+  "glossary": [
+   {
+    "term": "斤",
+    "meaningVi": "cân Trung Quốc, bằng nửa ki-lô"
+   },
+   {
+    "term": "还",
+    "meaningVi": "còn, vẫn"
+   }
+  ]
+ },
+ {
+  "slug": "di-lam",
+  "level": "HSK2",
+  "title": "坐地铁上班",
+  "passage": "李小姐在一家公司工作。她家离公司很远，所以她每天早上七点就出门。以前她坐公共汽车，常常迟到。现在她坐地铁，三十分钟就到了。她觉得地铁又快又便宜。",
+  "reading": "Lǐ xiǎojiě zài yì jiā gōngsī gōngzuò. Tā jiā lí gōngsī hěn yuǎn, suǒyǐ tā měi tiān zǎoshang qī diǎn jiù chūmén. Yǐqián tā zuò gōnggòng qìchē, chángcháng chídào. Xiànzài tā zuò dìtiě, sānshí fēnzhōng jiù dào le. Tā juéde dìtiě yòu kuài yòu piányi.",
+  "translationVi": "Cô Lý làm việc ở một công ty. Nhà cô xa công ty nên sáng nào cô cũng ra khỏi nhà từ bảy giờ. Trước đây cô đi xe buýt, hay bị muộn. Bây giờ cô đi tàu điện ngầm, ba mươi phút là tới. Cô thấy tàu điện ngầm vừa nhanh vừa rẻ.",
+  "questions": [
+   {
+    "prompt": "Vì sao cô Lý ra khỏi nhà sớm?",
+    "options": [
+     "Vì nhà xa công ty",
+     "Vì thích dậy sớm",
+     "Vì phải đưa con đi học",
+     "Vì xe buýt chạy sớm"
+    ],
+    "answerIndex": 0
+   },
+   {
+    "prompt": "Hồi đi xe buýt, cô Lý thường gặp chuyện gì?",
+    "options": [
+     "Mất tiền",
+     "Đến muộn",
+     "Ngủ quên trên xe",
+     "Xuống nhầm bến"
+    ],
+    "answerIndex": 1
+   },
+   {
+    "prompt": "Cô Lý thấy tàu điện ngầm thế nào?",
+    "options": [
+     "Nhanh nhưng đắt",
+     "Chậm nhưng rẻ",
+     "Nhanh và rẻ",
+     "Đông và ồn"
+    ],
+    "answerIndex": 2
+   }
+  ],
+  "glossary": [
+   {
+    "term": "离",
+    "meaningVi": "cách (khoảng cách)"
+   },
+   {
+    "term": "迟到",
+    "meaningVi": "đến muộn"
+   },
+   {
+    "term": "又……又……",
+    "meaningVi": "vừa... vừa..."
+   },
+   {
+    "term": "地铁",
+    "meaningVi": "tàu điện ngầm"
+   }
+  ]
+ },
+ {
+  "slug": "bi-om",
+  "level": "HSK2",
+  "title": "生病了",
+  "passage": "昨天下雨，小王没带雨伞，回家以后就生病了。今天早上他头疼，不想吃东西。妻子让他去医院。医生说没关系，吃点儿药，多喝水，休息两天就好了。小王给公司打电话，说明天也不能去上班。",
+  "reading": "Zuótiān xià yǔ, Xiǎo Wáng méi dài yǔsǎn, huí jiā yǐhòu jiù shēngbìng le. Jīntiān zǎoshang tā tóuténg, bù xiǎng chī dōngxi. Qīzi ràng tā qù yīyuàn. Yīshēng shuō méi guānxi, chī diǎnr yào, duō hē shuǐ, xiūxi liǎng tiān jiù hǎo le. Xiǎo Wáng gěi gōngsī dǎ diànhuà, shuō míngtiān yě bù néng qù shàngbān.",
+  "translationVi": "Hôm qua trời mưa, Tiểu Vương không mang ô nên về nhà thì ốm. Sáng nay anh đau đầu, không muốn ăn gì. Vợ bảo anh đi bệnh viện. Bác sĩ nói không sao, uống chút thuốc, uống nhiều nước, nghỉ hai ngày là khỏi. Tiểu Vương gọi điện cho công ty, nói ngày mai cũng không đi làm được.",
+  "questions": [
+   {
+    "prompt": "Vì sao Tiểu Vương bị ốm?",
+    "options": [
+     "Vì ăn nhiều",
+     "Vì làm việc mệt",
+     "Vì ngủ muộn",
+     "Vì dính mưa"
+    ],
+    "answerIndex": 3
+   },
+   {
+    "prompt": "Bác sĩ KHÔNG dặn điều gì?",
+    "options": [
+     "Uống thuốc",
+     "Uống nhiều nước",
+     "Tập thể dục",
+     "Nghỉ hai ngày"
+    ],
+    "answerIndex": 2
+   },
+   {
+    "prompt": "Tiểu Vương gọi điện để làm gì?",
+    "options": [
+     "Hỏi thuốc",
+     "Gọi vợ về",
+     "Xin nghỉ làm",
+     "Đặt lịch khám"
+    ],
+    "answerIndex": 2
+   }
+  ],
+  "glossary": [
+   {
+    "term": "雨伞",
+    "meaningVi": "cái ô"
+   },
+   {
+    "term": "头疼",
+    "meaningVi": "đau đầu"
+   },
+   {
+    "term": "药",
+    "meaningVi": "thuốc"
+   },
+   {
+    "term": "休息",
+    "meaningVi": "nghỉ ngơi"
+   }
+  ]
+ },
+ {
+  "slug": "hoc-nau-an",
+  "level": "HSK3",
+  "title": "学做菜",
+  "passage": "我刚来中国留学的时候，不会用筷子，也不习惯吃中国菜。后来，我的邻居王阿姨教我做菜。第一次我把糖当成了盐，那盘菜甜得没办法吃，我们都笑了。现在我已经会做五六个菜了。上个周末我请同学来家里吃饭，他们说我做的菜比饭馆的还好吃。",
+  "reading": "Wǒ gāng lái Zhōngguó liúxué de shíhou, bú huì yòng kuàizi, yě bù xíguàn chī Zhōngguó cài. Hòulái, wǒ de línjū Wáng āyí jiāo wǒ zuò cài. Dì-yī cì wǒ bǎ táng dàngchéng le yán, nà pán cài tián de méi bànfǎ chī, wǒmen dōu xiào le. Xiànzài wǒ yǐjīng huì zuò wǔ-liù gè cài le. Shàng gè zhōumò wǒ qǐng tóngxué lái jiāli chīfàn, tāmen shuō wǒ zuò de cài bǐ fànguǎn de hái hǎochī.",
+  "translationVi": "Hồi mới sang Trung Quốc du học, tôi không biết dùng đũa, cũng chưa quen ăn món Trung Quốc. Sau đó cô Vương hàng xóm dạy tôi nấu ăn. Lần đầu tôi nhầm đường thành muối, đĩa thức ăn ngọt đến mức không ăn nổi, hai cô cháu đều cười. Bây giờ tôi đã biết nấu năm sáu món. Cuối tuần trước tôi mời bạn học đến nhà ăn cơm, các bạn bảo món tôi nấu còn ngon hơn ngoài quán.",
+  "questions": [
+   {
+    "prompt": "谁教“我”做菜？",
+    "options": [
+     "同学",
+     "邻居王阿姨",
+     "饭馆的厨师",
+     "妈妈"
+    ],
+    "answerIndex": 1
+   },
+   {
+    "prompt": "第一次做的菜为什么没办法吃？",
+    "options": [
+     "太咸了",
+     "太甜了",
+     "太辣了",
+     "没做熟"
+    ],
+    "answerIndex": 1
+   },
+   {
+    "prompt": "同学觉得“我”做的菜怎么样？",
+    "options": [
+     "比饭馆的好吃",
+     "没有饭馆的好吃",
+     "太甜",
+     "跟饭馆的一样"
+    ],
+    "answerIndex": 0
+   }
+  ],
+  "glossary": [
+   {
+    "term": "习惯",
+    "meaningVi": "quen; thói quen"
+   },
+   {
+    "term": "把……当成……",
+    "meaningVi": "nhầm... thành..."
+   },
+   {
+    "term": "盐",
+    "meaningVi": "muối"
+   },
+   {
+    "term": "邻居",
+    "meaningVi": "hàng xóm"
+   }
+  ]
+ },
+ {
+  "slug": "mat-dien-thoai",
+  "level": "HSK3",
+  "title": "丢手机",
+  "passage": "昨天晚上，我在出租车上把手机忘了。回到家才发现，我非常着急，马上用姐姐的手机打给自己的号码。接电话的是出租车司机。他说他正在送一位客人去机场，送完就把手机给我送回来。一个小时以后，他真的来了。我想给他钱，他不要，只说：“下次小心一点儿。”",
+  "reading": "Zuótiān wǎnshang, wǒ zài chūzūchē shang bǎ shǒujī wàng le. Huí dào jiā cái fāxiàn, wǒ fēicháng zháojí, mǎshàng yòng jiějie de shǒujī dǎ gěi zìjǐ de hàomǎ. Jiē diànhuà de shì chūzūchē sījī. Tā shuō tā zhèngzài sòng yí wèi kèrén qù jīchǎng, sòng wán jiù bǎ shǒujī gěi wǒ sòng huílái. Yí gè xiǎoshí yǐhòu, tā zhēnde lái le. Wǒ xiǎng gěi tā qián, tā bú yào, zhǐ shuō: \"Xià cì xiǎoxīn yìdiǎnr.\"",
+  "translationVi": "Tối qua tôi để quên điện thoại trên taxi. Về đến nhà mới phát hiện, tôi rất lo, liền lấy máy của chị gọi vào số của mình. Người nghe máy là bác tài. Bác nói đang chở một vị khách ra sân bay, chở xong sẽ mang điện thoại về trả. Một tiếng sau bác đến thật. Tôi muốn đưa tiền nhưng bác không nhận, chỉ nói: “Lần sau cẩn thận hơn nhé.”",
+  "questions": [
+   {
+    "prompt": "“我”什么时候发现手机丢了？",
+    "options": [
+     "在出租车上",
+     "在机场",
+     "第二天早上",
+     "回到家以后"
+    ],
+    "answerIndex": 3
+   },
+   {
+    "prompt": "司机为什么没有马上来？",
+    "options": [
+     "他不知道地址",
+     "他想要钱",
+     "他要先送客人去机场",
+     "他的车坏了"
+    ],
+    "answerIndex": 2
+   },
+   {
+    "prompt": "这位司机怎么样？",
+    "options": [
+     "很着急",
+     "很马虎",
+     "很小气",
+     "很热心"
+    ],
+    "answerIndex": 3
+   }
+  ],
+  "glossary": [
+   {
+    "term": "发现",
+    "meaningVi": "phát hiện"
+   },
+   {
+    "term": "着急",
+    "meaningVi": "lo lắng, sốt ruột"
+   },
+   {
+    "term": "司机",
+    "meaningVi": "tài xế"
+   },
+   {
+    "term": "小心",
+    "meaningVi": "cẩn thận"
+   }
+  ]
+ },
+ {
+  "slug": "kinh-nghiem-tim-viec",
+  "level": "HSK4",
+  "title": "第一次面试",
+  "passage": "大学毕业前，我参加了人生中的第一次面试。为了给经理留下好印象，我提前半个小时就到了。可是一进门，我就紧张得连自己的专业都说错了。经理笑着给我倒了一杯水，让我慢慢说。最后我没有得到那份工作，但经理发来一封邮件，指出了我的优点和缺点。按照他的建议，我认真准备，一个月后终于被另一家公司录取了。",
+  "translationVi": "Trước khi tốt nghiệp đại học, tôi dự buổi phỏng vấn đầu tiên trong đời. Để gây ấn tượng tốt với giám đốc, tôi đến sớm nửa tiếng. Nhưng vừa bước vào cửa tôi đã căng thẳng đến mức nói sai cả chuyên ngành của mình. Giám đốc cười, rót cho tôi cốc nước, bảo tôi cứ nói từ từ. Cuối cùng tôi không được nhận, nhưng giám đốc gửi cho tôi một bức thư, chỉ ra ưu điểm và nhược điểm. Theo lời khuyên của ông, tôi chuẩn bị kỹ, một tháng sau rốt cuộc được một công ty khác nhận.",
+  "questions": [
+   {
+    "prompt": "“我”为什么提前到？",
+    "options": [
+     "想留下好印象",
+     "记错了时间",
+     "路上不堵车",
+     "经理要求的"
+    ],
+    "answerIndex": 0
+   },
+   {
+    "prompt": "经理的邮件主要写了什么？",
+    "options": [
+     "录取通知",
+     "“我”的优点和缺点",
+     "公司的介绍",
+     "下次面试的时间"
+    ],
+    "answerIndex": 1
+   },
+   {
+    "prompt": "这段话告诉我们什么？",
+    "options": [
+     "面试应该迟到",
+     "专业不重要",
+     "不要给经理写邮件",
+     "失败的经验也很有用"
+    ],
+    "answerIndex": 3
+   }
+  ],
+  "glossary": [
+   {
+    "term": "面试",
+    "meaningVi": "phỏng vấn"
+   },
+   {
+    "term": "印象",
+    "meaningVi": "ấn tượng"
+   },
+   {
+    "term": "紧张",
+    "meaningVi": "căng thẳng"
+   },
+   {
+    "term": "优点",
+    "meaningVi": "ưu điểm"
+   },
+   {
+    "term": "录取",
+    "meaningVi": "nhận vào, trúng tuyển"
+   }
+  ]
+ },
+ {
+  "slug": "thoi-quen-doc",
+  "level": "HSK4",
+  "title": "读书的好处",
+  "passage": "现在很多人每天花大量时间看手机，却说自己没有时间读书。其实，读书并不需要很长时间。如果每天睡觉前读十页，一年就能读完十几本书。读书不仅能丰富我们的知识，还能让人安静下来，减少压力。选择什么书也很重要：不一定要读有名的书，适合自己的才是最好的。",
+  "translationVi": "Bây giờ nhiều người mỗi ngày dành rất nhiều thời gian xem điện thoại nhưng lại nói mình không có thời gian đọc sách. Thật ra đọc sách không cần nhiều thời gian. Nếu tối nào trước khi ngủ cũng đọc mười trang thì một năm đọc xong mười mấy cuốn. Đọc sách không những làm giàu kiến thức mà còn giúp người ta tĩnh lại, bớt áp lực. Chọn sách gì cũng quan trọng: không nhất thiết phải đọc sách nổi tiếng, cuốn hợp với mình mới là tốt nhất.",
+  "questions": [
+   {
+    "prompt": "根据短文，怎样一年能读十几本书？",
+    "options": [
+     "每个周末读一本",
+     "不看手机",
+     "只读有名的书",
+     "每天睡前读十页"
+    ],
+    "answerIndex": 3
+   },
+   {
+    "prompt": "短文没有提到读书的哪个好处？",
+    "options": [
+     "丰富知识",
+     "减少压力",
+     "提高收入",
+     "让人安静"
+    ],
+    "answerIndex": 2
+   },
+   {
+    "prompt": "作者认为应该选什么样的书？",
+    "options": [
+     "适合自己的",
+     "最有名的",
+     "最厚的",
+     "最新的"
+    ],
+    "answerIndex": 0
+   }
+  ],
+  "glossary": [
+   {
+    "term": "却",
+    "meaningVi": "lại, nhưng"
+   },
+   {
+    "term": "其实",
+    "meaningVi": "thật ra"
+   },
+   {
+    "term": "丰富",
+    "meaningVi": "làm phong phú"
+   },
+   {
+    "term": "压力",
+    "meaningVi": "áp lực"
+   },
+   {
+    "term": "适合",
+    "meaningVi": "phù hợp"
+   }
+  ]
+ },
+ {
+  "slug": "kinh-te-chia-se",
+  "level": "HSK5",
+  "title": "共享单车",
+  "passage": "几年前，共享单车突然出现在中国各大城市的街头。用户只要用手机扫一下二维码，就能打开车锁，骑到目的地后随手一停，十分方便。然而，方便的背后也有不少麻烦：有人把车停在人行道中间，影响行人；有人甚至故意损坏车辆。后来，政府和企业共同制定了规则，划出专门的停车区域，情况才逐渐好转。可见，新事物的发展既需要技术，也离不开管理和每个人的自觉。",
+  "translationVi": "Vài năm trước, xe đạp công cộng dùng chung bỗng xuất hiện trên đường phố các thành phố lớn ở Trung Quốc. Người dùng chỉ cần lấy điện thoại quét mã QR là mở được khóa, đi đến nơi thì tiện đâu dựng đó, rất thuận tiện. Nhưng đằng sau sự thuận tiện cũng lắm phiền phức: có người để xe giữa vỉa hè, cản trở người đi bộ; có người còn cố tình phá xe. Về sau chính quyền và doanh nghiệp cùng đặt ra quy tắc, vạch khu đỗ riêng, tình hình mới dần khá lên. Có thể thấy, cái mới muốn phát triển vừa cần công nghệ, vừa không thể thiếu quản lý và ý thức của mỗi người.",
+  "questions": [
+   {
+    "prompt": "共享单车为什么方便？",
+    "options": [
+     "扫码就能用，随处可停",
+     "完全免费",
+     "有专人送车",
+     "不需要手机"
+    ],
+    "answerIndex": 0
+   },
+   {
+    "prompt": "情况是怎样好转的？",
+    "options": [
+     "减少了用户",
+     "制定规则并划出停车区",
+     "提高了价格",
+     "禁止了共享单车"
+    ],
+    "answerIndex": 1
+   },
+   {
+    "prompt": "作者的主要观点是什么？",
+    "options": [
+     "共享单车应该取消",
+     "技术能解决一切问题",
+     "新事物需要技术、管理和自觉",
+     "行人应该让路"
+    ],
+    "answerIndex": 2
+   }
+  ],
+  "glossary": [
+   {
+    "term": "共享",
+    "meaningVi": "dùng chung, chia sẻ"
+   },
+   {
+    "term": "目的地",
+    "meaningVi": "điểm đến"
+   },
+   {
+    "term": "损坏",
+    "meaningVi": "làm hỏng"
+   },
+   {
+    "term": "制定",
+    "meaningVi": "đặt ra, soạn ra"
+   },
+   {
+    "term": "自觉",
+    "meaningVi": "ý thức tự giác"
+   }
+  ]
+ },
+ {
+  "slug": "cham-soc-cay",
+  "level": "HSK5",
+  "title": "父亲的花园",
+  "passage": "父亲退休以后，一下子闲了下来，整个人好像失去了方向。母亲便鼓励他在院子里种花。起初，父亲总是浇水过多，花没几天就死了。他不服气，买来专业书籍，一边研究一边记录每种植物的生长情况。渐渐地，院子里一年四季都有花开，邻居们经常来参观，向他请教经验。父亲说，照顾花草教会了他耐心：有些事情急不得，只能等待。",
+  "translationVi": "Sau khi nghỉ hưu, bố bỗng rảnh rỗi, cả người như mất phương hướng. Mẹ liền động viên bố trồng hoa trong sân. Lúc đầu bố cứ tưới quá nhiều nước, được mấy hôm là hoa chết. Bố không chịu thua, mua sách chuyên môn về, vừa nghiên cứu vừa ghi chép tình hình sinh trưởng của từng loại cây. Dần dần, trong sân bốn mùa đều có hoa nở, hàng xóm thường đến xem và hỏi kinh nghiệm. Bố nói chăm hoa cỏ đã dạy bố tính kiên nhẫn: có những việc không vội được, chỉ có thể chờ.",
+  "questions": [
+   {
+    "prompt": "父亲刚退休时怎么样？",
+    "options": [
+     "感到没有方向",
+     "非常轻松",
+     "马上开始种花",
+     "想继续工作"
+    ],
+    "answerIndex": 0
+   },
+   {
+    "prompt": "花一开始为什么死了？",
+    "options": [
+     "没有阳光",
+     "天气太冷",
+     "浇水太多",
+     "没人照顾"
+    ],
+    "answerIndex": 2
+   },
+   {
+    "prompt": "种花让父亲学会了什么？",
+    "options": [
+     "写作",
+     "赚钱",
+     "跟邻居竞争",
+     "耐心"
+    ],
+    "answerIndex": 3
+   }
+  ],
+  "glossary": [
+   {
+    "term": "退休",
+    "meaningVi": "nghỉ hưu"
+   },
+   {
+    "term": "失去",
+    "meaningVi": "mất đi"
+   },
+   {
+    "term": "不服气",
+    "meaningVi": "không chịu thua"
+   },
+   {
+    "term": "请教",
+    "meaningVi": "xin chỉ bảo"
+   },
+   {
+    "term": "耐心",
+    "meaningVi": "kiên nhẫn"
+   }
+  ]
+ },
+ {
+  "slug": "thanh-pho-ve-dem",
+  "level": "HSK6",
+  "title": "夜间经济",
+  "passage": "近年来，“夜间经济”成为许多城市谈论的热门话题。所谓夜间经济，是指从傍晚到次日清晨发生的各类消费活动，包括餐饮、购物、演出、旅游等。支持者认为，它不仅能刺激消费、创造就业，还能展现一座城市的活力。不过，夜间经济也带来了噪音、垃圾和交通压力，给附近居民的生活造成困扰。因此，发展夜间经济不能盲目追求规模，而应当合理规划，在繁荣与安宁之间寻找平衡。",
+  "translationVi": "Những năm gần đây, “kinh tế đêm” trở thành đề tài nóng ở nhiều thành phố. Kinh tế đêm là các hoạt động tiêu dùng diễn ra từ chập tối đến sáng sớm hôm sau, gồm ăn uống, mua sắm, biểu diễn, du lịch... Người ủng hộ cho rằng nó không chỉ kích thích tiêu dùng, tạo việc làm mà còn cho thấy sức sống của thành phố. Tuy vậy, kinh tế đêm cũng kéo theo tiếng ồn, rác thải và áp lực giao thông, gây phiền cho cư dân xung quanh. Vì thế, phát triển kinh tế đêm không thể chạy theo quy mô một cách mù quáng mà phải quy hoạch hợp lý, tìm sự cân bằng giữa phồn thịnh và yên bình.",
+  "questions": [
+   {
+    "prompt": "“夜间经济”指的是什么时间的消费活动？",
+    "options": [
+     "傍晚到次日清晨",
+     "下午到傍晚",
+     "周末全天",
+     "节假日白天"
+    ],
+    "answerIndex": 0
+   },
+   {
+    "prompt": "文中没有提到哪种负面影响？",
+    "options": [
+     "噪音",
+     "垃圾",
+     "交通压力",
+     "物价上涨"
+    ],
+    "answerIndex": 3
+   },
+   {
+    "prompt": "作者对夜间经济持什么态度？",
+    "options": [
+     "完全反对",
+     "支持，但主张合理规划",
+     "认为规模越大越好",
+     "认为与居民无关"
+    ],
+    "answerIndex": 1
+   }
+  ],
+  "glossary": [
+   {
+    "term": "所谓",
+    "meaningVi": "cái gọi là"
+   },
+   {
+    "term": "刺激",
+    "meaningVi": "kích thích"
+   },
+   {
+    "term": "困扰",
+    "meaningVi": "sự phiền nhiễu"
+   },
+   {
+    "term": "盲目",
+    "meaningVi": "mù quáng"
+   },
+   {
+    "term": "繁荣",
+    "meaningVi": "phồn vinh"
+   },
+   {
+    "term": "平衡",
+    "meaningVi": "cân bằng"
+   }
+  ]
+ },
+ {
+  "slug": "chu-viet-tay",
+  "level": "HSK6",
+  "title": "提笔忘字",
+  "passage": "随着电脑和手机的普及，越来越多的人发现自己“提笔忘字”：明明认识的字，拿起笔来却怎么也写不出来。有人为此感到忧虑，认为书写能力的退化会削弱人们对汉字乃至传统文化的感情；也有人觉得，沟通方式本来就随时代而变化，不必大惊小怪。其实，两种看法未必矛盾。我们享受科技带来的便利，同时也可以偶尔放慢脚步，亲手写一封信、一页日记，体会一笔一画中的温度。",
+  "translationVi": "Cùng với sự phổ biến của máy tính và điện thoại, ngày càng nhiều người nhận ra mình “cầm bút là quên chữ”: chữ rõ ràng biết mặt mà cầm bút lên lại viết mãi không ra. Có người lo lắng, cho rằng khả năng viết tay suy giảm sẽ làm phai nhạt tình cảm với chữ Hán, thậm chí với văn hóa truyền thống; cũng có người thấy cách giao tiếp vốn thay đổi theo thời đại, không việc gì phải làm to chuyện. Thật ra hai cách nhìn chưa chắc đã mâu thuẫn. Ta hưởng sự tiện lợi của công nghệ, đồng thời thỉnh thoảng cũng có thể đi chậm lại, tự tay viết một lá thư, một trang nhật ký, cảm nhận hơi ấm trong từng nét chữ.",
+  "questions": [
+   {
+    "prompt": "“提笔忘字”是什么意思？",
+    "options": [
+     "不认识生僻字",
+     "认识的字却写不出来",
+     "忘记带笔",
+     "写字写得很慢"
+    ],
+    "answerIndex": 1
+   },
+   {
+    "prompt": "有人为什么感到忧虑？",
+    "options": [
+     "怕手机价格上涨",
+     "怕电脑出故障",
+     "怕人们对汉字和传统文化的感情变淡",
+     "怕学生不爱上学"
+    ],
+    "answerIndex": 2
+   },
+   {
+    "prompt": "作者的建议是什么？",
+    "options": [
+     "停止使用手机",
+     "每天练字三小时",
+     "不必再学汉字",
+     "享受科技，也偶尔亲手写字"
+    ],
+    "answerIndex": 3
+   }
+  ],
+  "glossary": [
+   {
+    "term": "普及",
+    "meaningVi": "phổ cập, phổ biến"
+   },
+   {
+    "term": "退化",
+    "meaningVi": "thoái hóa, suy giảm"
+   },
+   {
+    "term": "削弱",
+    "meaningVi": "làm yếu đi"
+   },
+   {
+    "term": "大惊小怪",
+    "meaningVi": "chuyện bé xé ra to"
+   },
+   {
+    "term": "矛盾",
+    "meaningVi": "mâu thuẫn"
+   }
+  ]
+ }
+]

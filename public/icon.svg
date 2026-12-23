@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Học Trung Anh">
+  <rect width="512" height="512" rx="112" fill="#0f172a"/>
+  <text x="256" y="300" font-family="Noto Serif SC, Source Han Serif SC, serif" font-size="260" font-weight="700" fill="#ffffff" text-anchor="middle">学</text>
+  <rect x="136" y="366" width="240" height="22" rx="11" fill="#dc2626"/>
+  <rect x="136" y="404" width="160" height="22" rx="11" fill="#3b82f6"/>
+</svg>

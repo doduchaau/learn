@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+/* Chữ Hán nhúng sẵn trong bản build, không gọi ra mạng — mở offline vẫn đúng mặt chữ.
+   Chỉ lấy hai độ đậm thật sự dùng (400 cho thân bài, 600 cho mặt thẻ và tiêu đề). */
+@import "@fontsource/noto-serif-sc/chinese-simplified-400.css";
+@import "@fontsource/noto-serif-sc/chinese-simplified-600.css";
+
+/* Các lớp `dark:` đi theo nút sáng/tối trong app, không theo hệ điều hành. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-hanzi: "Noto Serif SC", "Source Han Serif SC", "Microsoft YaHei", serif;
+}
+
+:root {
+  /* Paper & Ink — Nền giấy ấm dịu mắt cho việc học lâu */
+  --ink: 224 32% 13%;
+  --ink-soft: 220 12% 44%;
+  --surface: 0 0% 100%;
+  --surface-2: 40 24% 96%;
+  --surface-3: 38 18% 92%;
+  --line: 36 16% 87%;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 6px 18px rgb(15 23 42 / 0.04);
+  --shadow-float: 0 14px 34px -6px rgb(15 23 42 / 0.16), 0 4px 12px -4px rgb(15 23 42 / 0.07);
+
+  /* Màu nhấn mặc định (Tiếng Anh) */
+  --accent: 221 83% 53%;
+  --accent-soft: 221 85% 96%;
+  --accent-ink: 221 80% 41%;
+
+  /* Màu trạng thái ngữ nghĩa tập trung */
+  --good: 152 69% 38%;
+  --good-soft: 152 72% 95%;
+  --good-ink: 153 72% 27%;
+  --good-border: 152 58% 76%;
+
+  --warn: 38 92% 48%;
+  --warn-soft: 42 96% 94%;
+  --warn-ink: 32 82% 31%;
+  --warn-border: 38 86% 74%;
+
+  --bad: 350 78% 50%;
+  --bad-soft: 350 86% 96%;
+  --bad-ink: 350 76% 38%;
+  --bad-border: 350 75% 80%;
+
+  --info: 201 89% 46%;
+  --info-soft: 201 92% 95%;
+  --info-ink: 201 84% 33%;
+  --info-border: 201 76% 76%;
+}
+
+[data-lang="zh"] {
+  /* Đỏ chu sa / ấn triện cho tiếng Trung */
+  --accent: 356 76% 48%;
+  --accent-soft: 356 85% 96%;
+  --accent-ink: 356 74% 39%;
+}
+
+[data-lang="en"] {
+  /* Xanh coban cho tiếng Anh */
+  --accent: 221 83% 53%;
+  --accent-soft: 221 85% 96%;
+  --accent-ink: 221 80% 41%;
+}
+
+.dark {
+  --ink: 210 33% 96%;
+  --ink-soft: 218 15% 65%;
+  --surface: 222 28% 12%;
+  --surface-2: 224 32% 8%;
+  --surface-3: 222 24% 17%;
+  --line: 222 22% 21%;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 22px rgb(0 0 0 / 0.24);
+  --shadow-float: 0 16px 38px -6px rgb(0 0 0 / 0.6);
+
+  --accent: 217 91% 60%;
+  --accent-soft: 221 52% 18%;
+  --accent-ink: 217 91% 76%;
+
+  --good: 152 60% 48%;
+  --good-soft: 154 48% 15%;
+  --good-ink: 152 68% 72%;
+  --good-border: 154 46% 28%;
+
+  --warn: 38 92% 54%;
+  --warn-soft: 36 52% 15%;
+  --warn-ink: 42 92% 74%;
+  --warn-border: 36 52% 29%;
+
+  --bad: 350 82% 60%;
+  --bad-soft: 350 48% 16%;
+  --bad-ink: 350 86% 78%;
+  --bad-border: 350 48% 30%;
+
+  --info: 201 86% 58%;
+  --info-soft: 201 50% 16%;
+  --info-ink: 201 86% 76%;
+  --info-border: 201 50% 30%;
+}
+
+.dark[data-lang="zh"] {
+  --accent: 356 78% 58%;
+  --accent-soft: 356 48% 17%;
+  --accent-ink: 356 85% 76%;
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  background-color: hsl(var(--surface-2));
+  background-image:
+    radial-gradient(60rem 36rem at 92% -6%, hsl(var(--accent) / 0.065), transparent 62%),
+    radial-gradient(48rem 32rem at 6% 108%, hsl(var(--accent) / 0.045), transparent 60%);
+  background-attachment: fixed;
+  color: hsl(var(--ink));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@utility surface { background-color: hsl(var(--surface)); }
+@utility surface-2 { background-color: hsl(var(--surface-2)); }
+@utility surface-3 { background-color: hsl(var(--surface-3)); }
+@utility surface-card {
+  background-color: hsl(var(--surface));
+  box-shadow: var(--shadow-card);
+}
+@utility surface-hero {
+  background: linear-gradient(135deg, hsl(var(--accent-soft) / 0.72) 0%, hsl(var(--surface)) 62%);
+  box-shadow: var(--shadow-card);
+}
+@utility shadow-card { box-shadow: var(--shadow-card); }
+@utility shadow-float { box-shadow: var(--shadow-float); }
+
+@utility text-ink { color: hsl(var(--ink)); }
+@utility text-soft { color: hsl(var(--ink-soft)); }
+@utility border-line { border-color: hsl(var(--line)); }
+@utility divide-line { :where(& > :not(:last-child)) { border-color: hsl(var(--line)); } }
+
+@utility bg-accent { background-color: hsl(var(--accent)); }
+@utility bg-accent-soft { background-color: hsl(var(--accent-soft)); }
+@utility text-accent { color: hsl(var(--accent-ink)); }
+@utility border-accent { border-color: hsl(var(--accent)); }
+@utility ring-accent { --tw-ring-color: hsl(var(--accent)); }
+
+@utility tone-good {
+  background-color: hsl(var(--good-soft));
+  color: hsl(var(--good-ink));
+  border-color: hsl(var(--good-border));
+}
+@utility tone-warn {
+  background-color: hsl(var(--warn-soft));
+  color: hsl(var(--warn-ink));
+  border-color: hsl(var(--warn-border));
+}
+@utility tone-bad {
+  background-color: hsl(var(--bad-soft));
+  color: hsl(var(--bad-ink));
+  border-color: hsl(var(--bad-border));
+}
+@utility tone-info {
+  background-color: hsl(var(--info-soft));
+  color: hsl(var(--info-ink));
+  border-color: hsl(var(--info-border));
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px hsl(var(--surface)), 0 0 0 4px hsl(var(--accent));
+  }
+}
+
+.font-hanzi { font-family: var(--font-hanzi); }
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@utility animate-card-enter {
+  animation: card-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility animate-shake {
+  animation: shake-x 280ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

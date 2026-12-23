@@ -1,0 +1,698 @@
+[
+ {
+  "slug": "my-morning",
+  "level": "A1",
+  "title": "My Morning",
+  "passage": "My name is Anna. I get up at six thirty every day. I have bread and milk for breakfast. Then I walk to school with my brother, Ben. School starts at eight o'clock. We don't have school on Saturday, so I get up late.",
+  "translationVi": "Mình tên Anna. Ngày nào mình cũng dậy lúc sáu rưỡi. Bữa sáng mình ăn bánh mì và uống sữa. Sau đó mình đi bộ đến trường cùng em trai là Ben. Trường bắt đầu lúc tám giờ. Thứ Bảy chúng mình không đi học nên mình dậy muộn.",
+  "questions": [
+   {
+    "prompt": "What time does Anna get up on school days?",
+    "options": [
+     "6:00",
+     "7:30",
+     "6:30",
+     "8:00"
+    ],
+    "answerIndex": 2
+   },
+   {
+    "prompt": "How does she go to school?",
+    "options": [
+     "By bus",
+     "On foot",
+     "By bike",
+     "By car"
+    ],
+    "answerIndex": 1
+   },
+   {
+    "prompt": "Why does she get up late on Saturday?",
+    "options": [
+     "She is sick",
+     "There is no school",
+     "Ben is late",
+     "Breakfast is late"
+    ],
+    "answerIndex": 1
+   }
+  ],
+  "glossary": [
+   {
+    "term": "get up",
+    "meaningVi": "thức dậy"
+   },
+   {
+    "term": "breakfast",
+    "meaningVi": "bữa sáng"
+   },
+   {
+    "term": "late",
+    "meaningVi": "muộn"
+   }
+  ]
+ },
+ {
+  "slug": "at-the-cafe",
+  "level": "A1",
+  "title": "At the Café",
+  "passage": "Tom and Lucy are at a café. It is cold and it is raining. Tom wants a hot coffee. Lucy doesn't like coffee, so she asks for tea and a piece of cake. The coffee is three dollars, the tea is two dollars and the cake is four dollars. Tom pays for everything.",
+  "translationVi": "Tom và Lucy đang ở quán cà phê. Trời lạnh và đang mưa. Tom muốn một ly cà phê nóng. Lucy không thích cà phê nên gọi trà và một miếng bánh. Cà phê ba đô, trà hai đô, bánh bốn đô. Tom trả tiền tất cả.",
+  "questions": [
+   {
+    "prompt": "What does Lucy drink?",
+    "options": [
+     "Coffee",
+     "Milk",
+     "Tea",
+     "Water"
+    ],
+    "answerIndex": 2
+   },
+   {
+    "prompt": "How much does Tom pay?",
+    "options": [
+     "Three dollars",
+     "Six dollars",
+     "Nine dollars",
+     "Seven dollars"
+    ],
+    "answerIndex": 2
+   },
+   {
+    "prompt": "What is the weather like?",
+    "options": [
+     "Hot and sunny",
+     "Cold and rainy",
+     "Windy",
+     "Snowy"
+    ],
+    "answerIndex": 1
+   }
+  ],
+  "glossary": [
+   {
+    "term": "piece",
+    "meaningVi": "miếng"
+   },
+   {
+    "term": "pay for",
+    "meaningVi": "trả tiền cho"
+   },
+   {
+    "term": "everything",
+    "meaningVi": "mọi thứ"
+   }
+  ]
+ },
+ {
+  "slug": "new-flat",
+  "level": "A2",
+  "title": "A New Flat",
+  "passage": "Last month Mark moved to a new flat near his office. His old flat was bigger, but it took him an hour to get to work. Now he can walk there in ten minutes. The new flat has only one bedroom and a small kitchen. The neighbours are friendly, and there is a park across the street. The only problem is the noise from the bar downstairs at weekends.",
+  "translationVi": "Tháng trước Mark chuyển đến căn hộ mới gần chỗ làm. Căn cũ rộng hơn nhưng anh mất một tiếng để đi làm. Bây giờ anh đi bộ mười phút là tới. Căn mới chỉ có một phòng ngủ và một gian bếp nhỏ. Hàng xóm thân thiện, bên kia đường có công viên. Điều phiền duy nhất là tiếng ồn từ quán bar tầng dưới vào cuối tuần.",
+  "questions": [
+   {
+    "prompt": "Why did Mark move?",
+    "options": [
+     "To live closer to work",
+     "To have a bigger home",
+     "To be near his family",
+     "To pay less"
+    ],
+    "answerIndex": 0
+   },
+   {
+    "prompt": "What is true about the new flat?",
+    "options": [
+     "It has two bedrooms",
+     "It has no kitchen",
+     "It is smaller than the old one",
+     "It is far from a park"
+    ],
+    "answerIndex": 2
+   },
+   {
+    "prompt": "What doesn't Mark like?",
+    "options": [
+     "The neighbours",
+     "The small kitchen",
+     "The noise at weekends",
+     "The long walk"
+    ],
+    "answerIndex": 2
+   }
+  ],
+  "glossary": [
+   {
+    "term": "move",
+    "meaningVi": "chuyển nhà"
+   },
+   {
+    "term": "neighbour",
+    "meaningVi": "hàng xóm"
+   },
+   {
+    "term": "noise",
+    "meaningVi": "tiếng ồn"
+   },
+   {
+    "term": "downstairs",
+    "meaningVi": "ở tầng dưới"
+   }
+  ]
+ },
+ {
+  "slug": "lost-dog",
+  "level": "A2",
+  "title": "Lost and Found",
+  "passage": "On Sunday morning, Emma was running in the park when she saw a small brown dog. It was alone and looked hungry. There was a phone number on its collar, so she called it. An old man answered. He was very happy because he had looked for his dog all night. He lived only two streets away. When Emma took the dog home, he gave her a box of chocolates.",
+  "translationVi": "Sáng Chủ nhật, Emma đang chạy bộ trong công viên thì thấy một con chó nhỏ màu nâu. Nó đi một mình và trông có vẻ đói. Trên vòng cổ có số điện thoại nên cô gọi thử. Một ông cụ nghe máy. Ông mừng lắm vì đã tìm chó cả đêm. Nhà ông chỉ cách đó hai con phố. Khi Emma đưa chó về, ông tặng cô một hộp sô-cô-la.",
+  "questions": [
+   {
+    "prompt": "How did Emma find the owner?",
+    "options": [
+     "She asked people in the park",
+     "She put up a notice",
+     "She took the dog to the police",
+     "She called the number on the collar"
+    ],
+    "answerIndex": 3
+   },
+   {
+    "prompt": "What had the old man done all night?",
+    "options": [
+     "Slept",
+     "Called Emma",
+     "Looked for his dog",
+     "Made chocolates"
+    ],
+    "answerIndex": 2
+   },
+   {
+    "prompt": "What did Emma receive?",
+    "options": [
+     "Chocolates",
+     "Money",
+     "A dog",
+     "Flowers"
+    ],
+    "answerIndex": 0
+   }
+  ],
+  "glossary": [
+   {
+    "term": "alone",
+    "meaningVi": "một mình"
+   },
+   {
+    "term": "collar",
+    "meaningVi": "vòng cổ (chó, mèo)"
+   },
+   {
+    "term": "look for",
+    "meaningVi": "tìm kiếm"
+   }
+  ]
+ },
+ {
+  "slug": "digital-detox",
+  "level": "B1",
+  "title": "A Week Without a Phone",
+  "passage": "When my phone broke last spring, the repair shop told me it would take a week to fix. At first I was anxious. I kept reaching into my pocket for something that wasn't there. By the third day, however, I noticed that I was sleeping better and finishing my work earlier. I read two novels and actually talked to people on the bus. When I finally got the phone back, I had over three hundred messages, but only four of them really mattered. I still use my phone every day, but now I leave it in another room at night.",
+  "translationVi": "Mùa xuân năm ngoái điện thoại của tôi hỏng, tiệm sửa bảo phải mất một tuần. Lúc đầu tôi bồn chồn, cứ thò tay vào túi tìm thứ không có ở đó. Thế nhưng đến ngày thứ ba, tôi nhận ra mình ngủ ngon hơn và làm xong việc sớm hơn. Tôi đọc hai cuốn tiểu thuyết và còn trò chuyện thật sự với người trên xe buýt. Khi lấy lại máy, tôi có hơn ba trăm tin nhắn nhưng chỉ bốn tin thật sự quan trọng. Tôi vẫn dùng điện thoại hằng ngày, nhưng giờ ban đêm tôi để nó ở phòng khác.",
+  "questions": [
+   {
+    "prompt": "How did the writer feel at first?",
+    "options": [
+     "Relaxed",
+     "Angry with the shop",
+     "Nervous",
+     "Excited"
+    ],
+    "answerIndex": 2
+   },
+   {
+    "prompt": "What changed by the third day?",
+    "options": [
+     "The phone was repaired",
+     "The writer slept better",
+     "The writer bought a new phone",
+     "The bus was late"
+    ],
+    "answerIndex": 1
+   },
+   {
+    "prompt": "What does the writer do differently now?",
+    "options": [
+     "Keeps the phone in another room at night",
+     "Never uses the phone",
+     "Reads all messages at once",
+     "Repairs phones"
+    ],
+    "answerIndex": 0
+   }
+  ],
+  "glossary": [
+   {
+    "term": "anxious",
+    "meaningVi": "lo lắng, bồn chồn"
+   },
+   {
+    "term": "reach into",
+    "meaningVi": "thò tay vào"
+   },
+   {
+    "term": "matter",
+    "meaningVi": "quan trọng"
+   },
+   {
+    "term": "actually",
+    "meaningVi": "thật sự"
+   }
+  ]
+ },
+ {
+  "slug": "community-garden",
+  "level": "B1",
+  "title": "The Garden on Mill Street",
+  "passage": "Ten years ago, the empty land on Mill Street was full of rubbish. Then a retired teacher called Mrs Hall asked the city council if local people could use it. The council agreed, as long as the residents looked after it themselves. Today, more than forty families grow vegetables there. Children learn where food comes from, and older people who live alone say it has helped them make friends. Any extra vegetables are given to a nearby food bank. The garden costs almost nothing to run because everyone volunteers a few hours a month.",
+  "translationVi": "Mười năm trước, khu đất trống trên phố Mill đầy rác. Rồi bà Hall, một giáo viên đã nghỉ hưu, hỏi hội đồng thành phố xem người dân có thể dùng khu đất không. Hội đồng đồng ý, miễn là cư dân tự trông nom. Ngày nay hơn bốn mươi gia đình trồng rau ở đó. Trẻ con biết thức ăn từ đâu mà ra, còn những người già sống một mình nói khu vườn giúp họ có thêm bạn. Rau thừa được tặng cho ngân hàng thực phẩm gần đó. Khu vườn gần như không tốn chi phí vì ai cũng góp vài giờ mỗi tháng.",
+  "questions": [
+   {
+    "prompt": "What was the council's condition?",
+    "options": [
+     "Mrs Hall had to pay rent",
+     "Residents had to take care of the land",
+     "Only children could use it",
+     "Vegetables had to be sold"
+    ],
+    "answerIndex": 1
+   },
+   {
+    "prompt": "What happens to extra vegetables?",
+    "options": [
+     "They are sold",
+     "They go to a food bank",
+     "They are thrown away",
+     "The council takes them"
+    ],
+    "answerIndex": 1
+   },
+   {
+    "prompt": "Why is the garden cheap to run?",
+    "options": [
+     "People volunteer their time",
+     "The city pays for it",
+     "Mrs Hall owns it",
+     "It is very small"
+    ],
+    "answerIndex": 0
+   }
+  ],
+  "glossary": [
+   {
+    "term": "council",
+    "meaningVi": "hội đồng (thành phố)"
+   },
+   {
+    "term": "resident",
+    "meaningVi": "cư dân"
+   },
+   {
+    "term": "as long as",
+    "meaningVi": "miễn là"
+   },
+   {
+    "term": "volunteer",
+    "meaningVi": "tình nguyện"
+   }
+  ]
+ },
+ {
+  "slug": "remote-work",
+  "level": "B2",
+  "title": "Is the Office Dead?",
+  "passage": "When large numbers of employees began working from home, many commentators predicted the end of the traditional office. The reality has turned out to be more complicated. Surveys consistently show that staff value the flexibility of remote work and the hours they save by not commuting. Managers, on the other hand, worry that new recruits learn more slowly when they cannot observe experienced colleagues. As a result, a growing number of firms have settled on a hybrid model, asking people to come in two or three days a week. Critics argue that this compromise offers the worst of both worlds: half-empty offices and calendars still packed with video calls. Whether it lasts may depend less on technology than on whether companies can give employees a good reason to make the journey.",
+  "translationVi": "Khi hàng loạt nhân viên bắt đầu làm việc tại nhà, nhiều nhà bình luận dự đoán văn phòng truyền thống sẽ chấm dứt. Thực tế hóa ra phức tạp hơn. Các khảo sát liên tục cho thấy nhân viên coi trọng sự linh hoạt của làm việc từ xa và số giờ tiết kiệm được vì không phải đi lại. Ngược lại, các quản lý lo rằng người mới học việc chậm hơn khi không được quan sát đồng nghiệp giàu kinh nghiệm. Vì vậy ngày càng nhiều công ty chọn mô hình kết hợp, yêu cầu mọi người đến hai ba ngày một tuần. Người phản đối cho rằng cách dung hòa này gom cái dở của cả hai: văn phòng nửa trống mà lịch vẫn kín các cuộc gọi video. Nó có tồn tại lâu không có lẽ phụ thuộc vào việc công ty có cho nhân viên lý do chính đáng để đi làm hay không, hơn là vào công nghệ.",
+  "questions": [
+   {
+    "prompt": "What are managers concerned about?",
+    "options": [
+     "New staff learning more slowly",
+     "The cost of technology",
+     "Employees commuting too much",
+     "Offices being too crowded"
+    ],
+    "answerIndex": 0
+   },
+   {
+    "prompt": "What do critics say about the hybrid model?",
+    "options": [
+     "It is too expensive",
+     "It is popular only with managers",
+     "It combines the disadvantages of both systems",
+     "It ends video calls"
+    ],
+    "answerIndex": 2
+   },
+   {
+    "prompt": "What does the writer suggest at the end?",
+    "options": [
+     "Companies must make coming in worthwhile",
+     "Technology will decide everything",
+     "Offices will disappear soon",
+     "Commuting will become faster"
+    ],
+    "answerIndex": 0
+   }
+  ],
+  "glossary": [
+   {
+    "term": "commute",
+    "meaningVi": "đi lại từ nhà đến chỗ làm"
+   },
+   {
+    "term": "recruit",
+    "meaningVi": "người mới tuyển"
+   },
+   {
+    "term": "hybrid",
+    "meaningVi": "kết hợp, lai"
+   },
+   {
+    "term": "compromise",
+    "meaningVi": "sự thỏa hiệp"
+   },
+   {
+    "term": "settle on",
+    "meaningVi": "quyết định chọn"
+   }
+  ]
+ },
+ {
+  "slug": "second-hand",
+  "level": "B2",
+  "title": "The Rise of Second-hand Fashion",
+  "passage": "Not long ago, wearing used clothes was something many people preferred to hide. Today, second-hand shopping is a source of pride, particularly among younger consumers, who see it as a way of expressing individuality while reducing waste. Resale apps have made the process remarkably easy, and even luxury brands have launched their own pre-owned lines. Yet the environmental benefits are not guaranteed. If shoppers simply buy more because prices are lower, or if parcels are flown across continents, much of the advantage disappears. Researchers suggest that the most sustainable garment is still the one already hanging in your wardrobe.",
+  "translationVi": "Cách đây không lâu, mặc đồ cũ là chuyện nhiều người muốn giấu. Ngày nay mua đồ cũ lại là niềm tự hào, nhất là với người tiêu dùng trẻ, vì họ coi đó là cách thể hiện cá tính mà vẫn giảm rác thải. Các ứng dụng bán lại khiến việc này dễ hơn hẳn, ngay cả thương hiệu xa xỉ cũng mở dòng hàng đã qua sử dụng của riêng mình. Nhưng lợi ích môi trường không phải là chắc chắn. Nếu người mua chỉ vì giá rẻ mà mua nhiều hơn, hoặc nếu kiện hàng được chở máy bay qua các châu lục, phần lớn lợi thế ấy mất đi. Các nhà nghiên cứu cho rằng món đồ bền vững nhất vẫn là món đang treo sẵn trong tủ của bạn.",
+  "questions": [
+   {
+    "prompt": "How has the attitude to used clothes changed?",
+    "options": [
+     "People hide them more",
+     "Only the rich buy them",
+     "Young people avoid them",
+     "People are now proud of them"
+    ],
+    "answerIndex": 3
+   },
+   {
+    "prompt": "When do the environmental benefits disappear?",
+    "options": [
+     "When apps are easy to use",
+     "When people buy more or ship items far",
+     "When luxury brands join",
+     "When clothes are repaired"
+    ],
+    "answerIndex": 1
+   },
+   {
+    "prompt": "What do researchers recommend?",
+    "options": [
+     "Buying only luxury brands",
+     "Buying from other continents",
+     "Wearing what you already own",
+     "Selling your wardrobe"
+    ],
+    "answerIndex": 2
+   }
+  ],
+  "glossary": [
+   {
+    "term": "individuality",
+    "meaningVi": "cá tính"
+   },
+   {
+    "term": "resale",
+    "meaningVi": "bán lại"
+   },
+   {
+    "term": "guarantee",
+    "meaningVi": "bảo đảm"
+   },
+   {
+    "term": "garment",
+    "meaningVi": "món quần áo"
+   },
+   {
+    "term": "sustainable",
+    "meaningVi": "bền vững"
+   }
+  ]
+ },
+ {
+  "slug": "boredom",
+  "level": "C1",
+  "title": "In Defence of Boredom",
+  "passage": "We have become extraordinarily good at eliminating boredom. A queue, a lift ride, even the pause while a kettle boils can now be filled with a stream of headlines and videos. Yet psychologists have begun to question whether this is an achievement worth celebrating. In a number of experiments, participants who had first completed a tedious task went on to generate more original ideas than those who had been entertained. The explanation, researchers propose, is that an unoccupied mind wanders, forging links between memories that focused attention would keep apart. This is not to romanticise monotony: chronic boredom, of the sort experienced in meaningless jobs, is associated with poor health. The point is subtler. By reflexively smothering every idle moment, we may be depriving ourselves of the very conditions in which reflection takes root.",
+  "translationVi": "Chúng ta đã trở nên giỏi lạ thường trong việc xóa bỏ sự nhàm chán. Một lần xếp hàng, một chuyến thang máy, ngay cả lúc chờ ấm nước sôi giờ cũng lấp đầy được bằng dòng tin và video. Nhưng các nhà tâm lý học bắt đầu đặt câu hỏi liệu đây có phải thành tựu đáng mừng. Trong một số thí nghiệm, những người làm một việc tẻ nhạt trước đã nghĩ ra nhiều ý tưởng độc đáo hơn những người được giải trí. Các nhà nghiên cứu giải thích rằng đầu óc rảnh rỗi sẽ lang thang, nối các ký ức mà sự tập trung vốn tách rời. Nói vậy không phải để tô hồng sự đơn điệu: nhàm chán kéo dài, như ở những công việc vô nghĩa, đi liền với sức khỏe kém. Vấn đề tinh tế hơn. Khi theo phản xạ dập tắt mọi khoảnh khắc rảnh, có thể ta đang tự tước đi chính điều kiện để sự suy ngẫm bén rễ.",
+  "questions": [
+   {
+    "prompt": "What did the experiments suggest?",
+    "options": [
+     "Entertainment improves memory",
+     "Boring tasks can boost originality",
+     "Focused attention creates links",
+     "Boredom always harms health"
+    ],
+    "answerIndex": 1
+   },
+   {
+    "prompt": "Why does the writer mention meaningless jobs?",
+    "options": [
+     "To show that long-term boredom is harmful",
+     "To recommend changing careers",
+     "To prove boredom is creative",
+     "To criticise psychologists"
+    ],
+    "answerIndex": 0
+   },
+   {
+    "prompt": "What is the writer's main point?",
+    "options": [
+     "Idle moments are valuable for reflection",
+     "Technology should be banned",
+     "Queues should be longer",
+     "Boredom should be eliminated"
+    ],
+    "answerIndex": 0
+   }
+  ],
+  "glossary": [
+   {
+    "term": "tedious",
+    "meaningVi": "tẻ nhạt"
+   },
+   {
+    "term": "monotony",
+    "meaningVi": "sự đơn điệu"
+   },
+   {
+    "term": "reflexively",
+    "meaningVi": "theo phản xạ"
+   },
+   {
+    "term": "smother",
+    "meaningVi": "dập tắt, bóp nghẹt"
+   },
+   {
+    "term": "deprive of",
+    "meaningVi": "tước đi"
+   }
+  ]
+ },
+ {
+  "slug": "maps",
+  "level": "C1",
+  "title": "What Maps Leave Out",
+  "passage": "It is tempting to regard a map as a neutral record of the world, but every map is an argument about what deserves attention. To be useful, it must omit almost everything: a chart that showed every tree and lamp post would be as unwieldy as the landscape itself. The question, then, is who decides what is left out, and on what grounds. Colonial surveyors routinely labelled inhabited regions as empty, a blank space that conveniently invited settlement. Contemporary digital maps, though vastly more precise, are hardly free of such choices; businesses that pay appear more prominently, while informal neighbourhoods may barely register. None of this makes maps untrustworthy. It does, however, oblige us to read them as we would any other text, alert to the interests behind the lines.",
+  "translationVi": "Người ta dễ coi bản đồ là bản ghi trung lập về thế giới, nhưng bản đồ nào cũng là một lập luận về điều gì đáng được chú ý. Muốn hữu ích, nó phải bỏ đi gần như mọi thứ: tấm bản đồ vẽ đủ từng cái cây, cột đèn sẽ cồng kềnh chẳng kém gì chính cảnh vật. Vậy câu hỏi là ai quyết định bỏ gì, và dựa vào đâu. Những người đo đạc thời thuộc địa thường ghi vùng có người ở là trống, một khoảng trắng thuận tiện mời gọi định cư. Bản đồ số ngày nay tuy chính xác hơn nhiều nhưng cũng không thoát khỏi những lựa chọn ấy: doanh nghiệp trả tiền thì hiện rõ hơn, còn các khu dân cư tự phát có khi hầu như không thấy. Điều đó không khiến bản đồ mất tin cậy, nhưng buộc ta đọc chúng như mọi văn bản khác, để ý đến lợi ích đằng sau từng đường nét.",
+  "questions": [
+   {
+    "prompt": "Why must maps omit things?",
+    "options": [
+     "Surveyors are careless",
+     "Printing is expensive",
+     "Laws require it",
+     "Otherwise they would be impossible to use"
+    ],
+    "answerIndex": 3
+   },
+   {
+    "prompt": "What did colonial surveyors do?",
+    "options": [
+     "Marked inhabited areas as empty",
+     "Drew every tree",
+     "Refused to map settlements",
+     "Sold maps to businesses"
+    ],
+    "answerIndex": 0
+   },
+   {
+    "prompt": "How should we read maps, according to the writer?",
+    "options": [
+     "Critically, like any text",
+     "With complete trust",
+     "Only in digital form",
+     "As works of art"
+    ],
+    "answerIndex": 0
+   }
+  ],
+  "glossary": [
+   {
+    "term": "neutral",
+    "meaningVi": "trung lập"
+   },
+   {
+    "term": "omit",
+    "meaningVi": "bỏ qua"
+   },
+   {
+    "term": "unwieldy",
+    "meaningVi": "cồng kềnh"
+   },
+   {
+    "term": "on what grounds",
+    "meaningVi": "dựa trên cơ sở nào"
+   },
+   {
+    "term": "oblige",
+    "meaningVi": "buộc"
+   }
+  ]
+ },
+ {
+  "slug": "expertise",
+  "level": "C2",
+  "title": "The Paradox of Expertise",
+  "passage": "Expertise is ordinarily imagined as an accumulation: the longer one labours in a field, the more one knows. What this picture obscures is the price at which fluency is bought. As skills become automatic, the reasoning that once underpinned them sinks beneath conscious inspection, so that the seasoned practitioner may be least able to explain precisely what she does best. Teachers will recognise the predicament; having long since forgotten what it was not to understand, they skip steps that seem too obvious to mention and are perplexed by the ensuing bewilderment. Nor is the difficulty merely pedagogical. Entrenched habits of perception can blind specialists to anomalies that a novice, unencumbered by expectation, spots at once. The remedy is not to disdain experience, but to cultivate alongside it a deliberate naivety: the willingness to ask, of the most familiar procedure, why it should be done that way at all.",
+  "translationVi": "Người ta thường hình dung chuyên môn là sự tích lũy: làm nghề càng lâu càng biết nhiều. Hình dung ấy che mất cái giá phải trả cho sự thành thạo. Khi kỹ năng trở thành tự động, phần lý lẽ từng nâng đỡ nó chìm xuống dưới tầm soi xét của ý thức, đến nỗi người lành nghề có khi lại khó giải thích nhất chính điều mình làm giỏi nhất. Thầy cô giáo sẽ thấy quen: đã quên từ lâu cảm giác không hiểu, họ bỏ qua những bước tưởng quá hiển nhiên rồi ngơ ngác trước sự hoang mang của học trò. Khó khăn không chỉ nằm ở việc dạy. Thói quen nhìn nhận đã ăn sâu có thể khiến chuyên gia mù trước điều bất thường mà người mới, không vướng định kiến, nhận ra ngay. Cách chữa không phải là coi thường kinh nghiệm, mà là nuôi dưỡng song song một sự ngây thơ có chủ ý: sẵn lòng hỏi, với cả quy trình quen thuộc nhất, vì sao phải làm như thế.",
+  "questions": [
+   {
+    "prompt": "Why may experts struggle to explain their skills?",
+    "options": [
+     "They want to protect their secrets",
+     "Their reasoning has become unconscious",
+     "They lack experience",
+     "They dislike teaching"
+    ],
+    "answerIndex": 1
+   },
+   {
+    "prompt": "What advantage may a novice have?",
+    "options": [
+     "Knowing more theory",
+     "Working faster",
+     "Having better habits",
+     "Noticing things experts overlook"
+    ],
+    "answerIndex": 3
+   },
+   {
+    "prompt": "What does the writer recommend?",
+    "options": [
+     "Rejecting experience",
+     "Combining experience with deliberate questioning",
+     "Avoiding automatic skills altogether",
+     "Leaving teaching to novices"
+    ],
+    "answerIndex": 1
+   }
+  ],
+  "glossary": [
+   {
+    "term": "underpin",
+    "meaningVi": "làm nền tảng cho"
+   },
+   {
+    "term": "predicament",
+    "meaningVi": "tình thế khó xử"
+   },
+   {
+    "term": "entrenched",
+    "meaningVi": "ăn sâu"
+   },
+   {
+    "term": "unencumbered",
+    "meaningVi": "không vướng bận"
+   },
+   {
+    "term": "disdain",
+    "meaningVi": "coi thường"
+   }
+  ]
+ },
+ {
+  "slug": "ruins",
+  "level": "C2",
+  "title": "The Appeal of Ruins",
+  "passage": "Few people travel great distances to admire a building in good repair that has merely outlived its usefulness, yet let the roof collapse and ivy take hold, and visitors will come in droves. The allure of ruins is commonly ascribed to nostalgia, but nostalgia presupposes some attachment to what has been lost, and most of us would find life in a medieval abbey intolerable. A more plausible account is that ruins render time visible. They present, in a single glance, both human ambition and its undoing, and invite a consolation that is not altogether comfortable: our own failures, too, will one day be softened by moss. It follows that over-zealous restoration can defeat its purpose. A ruin made whole again is, at best, a competent replica; the eloquence lay in the gaps.",
+  "translationVi": "Ít ai đi xa để ngắm một tòa nhà còn nguyên vẹn chỉ là đã hết thời, vậy mà cứ để mái sập, dây thường xuân bám vào thì khách kéo đến nườm nượp. Sức hút của phế tích thường được quy cho lòng hoài cổ, nhưng hoài cổ đòi hỏi ít nhiều gắn bó với cái đã mất, mà phần đông chúng ta hẳn không chịu nổi cuộc sống trong một tu viện trung cổ. Cách giải thích hợp lý hơn là phế tích khiến thời gian trở nên hữu hình. Chỉ một cái nhìn, chúng bày ra cả tham vọng con người lẫn sự đổ vỡ của nó, và gợi một niềm an ủi không hẳn dễ chịu: thất bại của chính ta rồi cũng có ngày được rêu phủ cho mềm đi. Vì thế, trùng tu quá hăng hái có thể phản tác dụng. Phế tích được làm cho lành lặn giỏi lắm cũng chỉ là một bản sao khéo; sức gợi vốn nằm ở những khoảng trống.",
+  "questions": [
+   {
+    "prompt": "Why does the writer doubt the nostalgia explanation?",
+    "options": [
+     "Ruins are rarely old",
+     "Most people would not want that past life",
+     "Visitors dislike history",
+     "Abbeys are still in use"
+    ],
+    "answerIndex": 1
+   },
+   {
+    "prompt": "What do ruins do, according to the writer?",
+    "options": [
+     "Prove that ambition succeeds",
+     "Teach building techniques",
+     "Make the passage of time visible",
+     "Attract investors"
+    ],
+    "answerIndex": 2
+   },
+   {
+    "prompt": "What is the danger of restoration?",
+    "options": [
+     "It costs too much",
+     "It attracts too many visitors",
+     "It removes what made the ruin meaningful",
+     "It damages the ivy"
+    ],
+    "answerIndex": 2
+   }
+  ],
+  "glossary": [
+   {
+    "term": "in droves",
+    "meaningVi": "lũ lượt, nườm nượp"
+   },
+   {
+    "term": "ascribe to",
+    "meaningVi": "quy cho"
+   },
+   {
+    "term": "presuppose",
+    "meaningVi": "giả định trước"
+   },
+   {
+    "term": "over-zealous",
+    "meaningVi": "quá hăng hái"
+   },
+   {
+    "term": "eloquence",
+    "meaningVi": "sức gợi, sức biểu đạt"
+   }
+  ]
+ }
+]

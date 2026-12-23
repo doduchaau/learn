@@ -1,0 +1,57 @@
+name: Kiểm tra
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  php:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.4']
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Cài PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, pdo_sqlite, intl, zip
+          coverage: none
+
+      - name: Cài gói Composer
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Soát lỗ hổng gói PHP
+        run: composer audit
+
+      - name: Test Laravel
+        run: php artisan test
+
+  js:
+    name: Giao diện
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Soát lỗ hổng gói npm
+        run: npm audit --audit-level=high
+
+      - name: Kiểm tra kiểu
+        run: npm run typecheck
+
+      - name: Test giao diện
+        run: npm test
+
+      - name: Build
+        run: npm run build
