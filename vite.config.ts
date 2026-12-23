@@ -11,10 +11,15 @@ const root = fileURLToPath(new URL('.', import.meta.url));
 
 export default defineConfig({
   plugins: [
-    laravel({
-      input: ['resources/js/app.tsx'],
-      refresh: ['resources/views/**', 'routes/**', 'Modules/*/routes/**'],
-    }),
+    // laravel-vite-plugin chặn command "serve" khi có CI=true, kể cả lúc chỉ chạy Vitest.
+    ...(process.env.VITEST
+      ? []
+      : [
+          laravel({
+            input: ['resources/js/app.tsx'],
+            refresh: ['resources/views/**', 'routes/**', 'Modules/*/routes/**'],
+          }),
+        ]),
     react(),
     tailwindcss(),
   ],
