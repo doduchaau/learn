@@ -4,6 +4,7 @@ namespace Modules\Practice\Services;
 
 use App\Models\User;
 use Modules\Content\Models\Exercise;
+use Modules\Content\Models\Word;
 use Modules\Practice\Models\Mistake;
 
 /**
@@ -16,16 +17,35 @@ class MistakeBook
     /** Ghi một câu làm sai. Làm sai lại thì chuỗi đúng về 0, không tạo dòng mới. */
     public static function record(User $user, string $language, Exercise $exercise, ?string $yourAnswer = null): Mistake
     {
-        $mistake = Mistake::firstOrNew([
-            'user_id' => $user->id,
-            'language' => $language,
-            'exercise_id' => $exercise->id,
-        ]);
+        return self::write($user, $language, ['exercise_id' => $exercise->id],
+            self::promptOf($exercise), self::answerOf($exercise), $yourAnswer);
+    }
+
+    /**
+     * Ghi một từ gõ sai hoặc viết sai nét.
+     *
+     * @param  string  $kind  typing hoặc writing
+     */
+    public static function recordWord(User $user, string $language, Word $word, string $kind, ?string $yourAnswer = null): Mistake
+    {
+        [$prompt, $answer] = match (true) {
+            $kind === 'writing' => ["Viết chữ: {$word->meaning_vi} ({$word->reading})", $word->term],
+            $language === 'zh' => ["{$word->term} ({$word->meaning_vi})", $word->reading],
+            default => [$word->meaning_vi, $word->term],
+        };
+
+        return self::write($user, $language, ['word_id' => $word->id, 'kind' => $kind], $prompt, $answer, $yourAnswer);
+    }
+
+    /** @param  array<string, int|string>  $source  bài hoặc từ bị sai, dùng để nhận ra dòng đã có */
+    private static function write(User $user, string $language, array $source, string $prompt, string $answer, ?string $yourAnswer): Mistake
+    {
+        $mistake = Mistake::firstOrNew(['user_id' => $user->id, 'language' => $language, ...$source]);
 
         $mistake->fill([
-            'prompt' => self::promptOf($exercise),
+            'prompt' => $prompt,
             'your_answer' => $yourAnswer ?: ($mistake->your_answer ?? '—'),
-            'correct_answer' => self::answerOf($exercise),
+            'correct_answer' => $answer,
             'correct_streak' => 0,
             'last_wrong_at' => now()->toDateString(),
         ])->save();
@@ -39,8 +59,8 @@ class MistakeBook
         $p = $exercise->payload;
 
         return match ($exercise->type) {
-            'multiple_choice' => $p['prompt'] ?? '—',
-            'fill_blank' => $p['sentence'] ?? '—',
+            'multiple_choice', 'listening' => $p['prompt'] ?? '—',
+            'fill_blank', 'grammar' => $p['sentence'] ?? '—',
             'sentence_order' => implode(' / ', $p['tokens'] ?? []),
             'matching' => implode(', ', array_column($p['left'] ?? [], 'text')),
             'dictation', 'speaking' => $p['text'] ?? '—',
@@ -55,7 +75,7 @@ class MistakeBook
         $p = $exercise->payload;
 
         return match ($exercise->type) {
-            'multiple_choice', 'fill_blank' => $p['options'][$p['answerIndex'] ?? 0] ?? '—',
+            'multiple_choice', 'listening', 'fill_blank', 'grammar' => $p['options'][$p['answerIndex'] ?? 0] ?? '—',
             'sentence_order' => implode($exercise->language === 'zh' ? '' : ' ', $p['answer'] ?? []),
             'matching' => implode(', ', array_column($p['right'] ?? [], 'text')),
             'dictation', 'speaking' => $p['text'] ?? '—',

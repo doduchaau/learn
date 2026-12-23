@@ -4,17 +4,32 @@ import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/cn';
 
 /** Dữ liệu nét nằm sẵn ở public/hanzi — không gọi ra CDN, nên offline vẫn xem được. */
-async function loadCharData(char: string) {
+export async function loadCharData(char: string) {
   const res = await fetch(`/hanzi/${encodeURIComponent(char)}.json`);
   if (!res.ok) throw new Error(`Chưa có dữ liệu nét cho chữ ${char}`);
   return res.json();
 }
 
-function strokePalette() {
+export function strokePalette() {
   const dark = typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
   return dark
     ? { strokeColor: '#f1f5f9', outlineColor: '#334155', drawingColor: '#f87171' }
     : { strokeColor: '#18181b', outlineColor: '#d4d4d8', drawingColor: '#dc2626' };
+}
+
+export function TianzigeGrid() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 100 100"
+      className="pointer-events-none absolute inset-0 h-full w-full text-[hsl(var(--line))]"
+    >
+      <line x1="50" y1="0" x2="50" y2="100" stroke="currentColor" strokeDasharray="3 3" strokeWidth="0.8" />
+      <line x1="0" y1="50" x2="100" y2="50" stroke="currentColor" strokeDasharray="3 3" strokeWidth="0.8" />
+      <line x1="0" y1="0" x2="100" y2="100" stroke="currentColor" strokeDasharray="3 3" strokeWidth="0.5" opacity="0.5" />
+      <line x1="100" y1="0" x2="0" y2="100" stroke="currentColor" strokeDasharray="3 3" strokeWidth="0.5" opacity="0.5" />
+    </svg>
+  );
 }
 
 /**
@@ -71,16 +86,7 @@ export function StrokeOrder({ char, size = 180 }: { char: string; size?: number 
         style={{ width: size, height: size }}
       >
         {/* Ô chữ điền (Tianzige) mờ giúp căn nét cân đối */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 100 100"
-          className="pointer-events-none absolute inset-0 h-full w-full text-[hsl(var(--line))]"
-        >
-          <line x1="50" y1="0" x2="50" y2="100" stroke="currentColor" strokeDasharray="3 3" strokeWidth="0.8" />
-          <line x1="0" y1="50" x2="100" y2="50" stroke="currentColor" strokeDasharray="3 3" strokeWidth="0.8" />
-          <line x1="0" y1="0" x2="100" y2="100" stroke="currentColor" strokeDasharray="3 3" strokeWidth="0.5" opacity="0.5" />
-          <line x1="100" y1="0" x2="0" y2="100" stroke="currentColor" strokeDasharray="3 3" strokeWidth="0.5" opacity="0.5" />
-        </svg>
+        <TianzigeGrid />
         <div
           ref={holder}
           aria-label={`Thứ tự nét của chữ ${char}`}

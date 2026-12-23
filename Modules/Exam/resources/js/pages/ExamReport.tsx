@@ -12,6 +12,11 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Callout } from '@/components/ui/Callout';
 import { SessionFrame } from '@/components/learn/SessionShell';
 
+/** Phần thi nào thì ôn lại bằng dạng bài tập nào; phần không có ở đây thì mở tất cả. */
+const PRACTICE_OF: Record<string, string> = {
+  vocabulary: 'multiple_choice', listening: 'listening', reading: 'reading', grammar: 'grammar',
+};
+
 /** Báo cáo điểm theo kỹ năng, kèm lối tắt ôn lại phần yếu nhất. */
 export default function ExamReport({ attempt, levelUp }: { attempt: ExamAttempt; levelUp?: string | null }) {
   const { href } = useLanguage();
@@ -104,7 +109,7 @@ export default function ExamReport({ attempt, levelUp }: { attempt: ExamAttempt;
         className="mt-4"
         action={
           <div className="flex gap-2">
-            <LinkButton to={href('practice')} size="sm">{vi.exam.reviewWeak}</LinkButton>
+            <LinkButton to={href(PRACTICE_OF[weakest.key] ? `practice?dang=${PRACTICE_OF[weakest.key]}` : 'practice')} size="sm">{vi.exam.reviewWeak}</LinkButton>
             <LinkButton to={href('exam')} variant="secondary" size="sm">{vi.nav.exam}</LinkButton>
           </div>
         }

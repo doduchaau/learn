@@ -10,10 +10,12 @@ const SOURCES = [
   { name: 'complete-hsk-vocabulary', use: 'Từ HSK 3–6 xếp theo cấp, từ loại, lượng từ, độ thông dụng', license: 'MIT', url: 'https://github.com/drkameleon/complete-hsk-vocabulary' },
   { name: 'CVDICT', use: 'Nghĩa tiếng Việt của từ HSK 3–6, có rút gọn và sửa lại', license: 'CC BY-SA 4.0', url: 'https://github.com/ph0ngp/CVDICT' },
   { name: 'Wiktionary (bản trích kaikki.org)', use: 'Nghĩa tiếng Việt của từ B1–C2, có đối chiếu và sửa lại', license: 'CC BY-SA 4.0', url: 'https://kaikki.org/dictionary/' },
-  { name: 'CEFR-J', use: 'Từ tiếng Anh A1–B2, ngữ pháp', license: 'Miễn phí, phải trích dẫn nguồn', url: 'https://github.com/openlanguageprofiles/olp-en-cefrj' },
+  { name: 'CEFR-J', use: 'Từ tiếng Anh A1–B2', license: 'Miễn phí, phải trích dẫn nguồn', url: 'https://github.com/openlanguageprofiles/olp-en-cefrj' },
   { name: 'ipa-dict', use: 'Phiên âm tiếng Anh (Anh–Mỹ)', license: 'MIT', url: 'https://github.com/open-dict-data/ipa-dict' },
   { name: 'Octanove Vocabulary Profile', use: 'Từ tiếng Anh C1–C2', license: 'CC BY-SA 4.0', url: 'https://github.com/openlanguageprofiles/olp-en-cefrj' },
-  { name: 'Tatoeba', use: 'Câu ví dụ kèm bản dịch; mỗi câu ghi số hiệu câu gốc. Bài đọc hiểu và một phần câu ví dụ là tự soạn', license: 'CC BY 2.0 FR', url: 'https://tatoeba.org' },
+  { name: 'ETS · TOEIC Listening & Reading', use: 'Đề thi thử TOEIC Nghe – Đọc 200 câu, đáp án và lời thoại (A Complete Practice Test developed by ETS)', license: '© 2017 ETS · chỉ dùng cá nhân', url: 'https://www.hau.gr/en-us/exams/support/individuals/educational-testing-service-ets/free-preparation-material' },
+  { name: 'ETS · TOEIC Speaking & Writing', use: 'Đề thi thử TOEIC Nói – Viết và thang chấm, có tóm lược sang tiếng Việt', license: '© 2025 ETS · chỉ dùng cá nhân', url: 'https://www.ets.org/toeic/test-takers/prepare.html' },
+  { name: 'Tatoeba', use: 'Câu ví dụ kèm bản dịch; mỗi câu ghi số hiệu câu gốc. Bài đọc hiểu, ngữ pháp và một phần câu ví dụ là tự soạn', license: 'CC BY 2.0 FR', url: 'https://tatoeba.org' },
   { name: 'Hanzi Writer', use: 'Dữ liệu thứ tự nét', license: 'Mã nguồn mở', url: 'https://hanziwriter.org' },
   { name: 'Web Speech API', use: 'Phát âm bằng giọng trình duyệt', license: 'Có sẵn trên thiết bị', url: 'https://developer.mozilla.org/docs/Web/API/Web_Speech_API' },
 ];
@@ -51,7 +53,7 @@ export default function Sources() {
       </ul>
       <Callout tone="info" className="mt-4">
         Nghĩa tiếng Việt là bản nháp, lấy từ từ điển mở hoặc dịch bằng AI, rồi duyệt dần trong lúc học. Từ chưa duyệt có nhãn{' '}
-        <Badge tone="warn">Chưa duyệt</Badge>. Đề thi tự soạn theo cấu trúc, không sao chép từ sách có bản quyền.
+        <Badge tone="warn">Chưa duyệt</Badge>. Đề HSK tự soạn theo cấu trúc. Đề TOEIC là tài liệu mẫu miễn phí của ETS, tải thẳng về máy này và chỉ xem được khi đăng nhập.
       </Callout>
     </>
   );

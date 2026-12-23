@@ -18,7 +18,7 @@ class MockGrader
                 if ($choice !== false && $choice >= 0 && $choice < count($item['options'] ?? $group['options'])) {
                     $kept[$no] = $choice;
                 }
-            } elseif (is_string($answer) && trim($answer) !== '') {
+            } elseif ($part['kind'] !== 'speech' && is_string($answer) && trim($answer) !== '') {
                 $kept[$no] = mb_substr($answer, 0, self::MAX_TEXT);
             }
         }
@@ -41,7 +41,7 @@ class MockGrader
 
     public static function isSelfGraded(array $part): bool
     {
-        return in_array($part['kind'], ['sentence', 'essay'], true);
+        return in_array($part['kind'], ['sentence', 'essay', 'speech'], true);
     }
 
     /** Phần điểm đạt được của một câu, từ 0 tới 1. */
@@ -56,10 +56,15 @@ class MockGrader
     }
 
     /**
+     * @param  array<int, int|list<int>>  $selfScores  HSK: phần trăm; TOEIC: điểm từng tiêu chí
      * @return array{scores: array<string, int>, total: int, passed: ?bool}
      */
     public static function grade(array $content, array $answers, array $selfScores): array
     {
+        if (($content['exam'] ?? null) === 'toeic') {
+            return ToeicScorer::grade($content, $answers, $selfScores);
+        }
+
         $earned = $possible = array_fill_keys(array_keys(HskBlueprint::SKILLS), 0.0);
 
         foreach ($content['parts'] as $part) {

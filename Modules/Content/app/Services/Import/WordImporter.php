@@ -10,7 +10,7 @@ use RuntimeException;
 /**
  * Ghi danh sách từ vào bảng `words`.
  * Chạy lại bao nhiêu lần cũng được: từ đã có thì giữ nguyên id (nên không mất lịch ôn),
- * giữ nghĩa tiếng Việt, ngày duyệt và chủ đề; chỉ cập nhật phần lấy từ nguồn.
+ * giữ nghĩa tiếng Việt và ngày duyệt; chỉ cập nhật phần lấy từ nguồn (nguồn không ghi chủ đề thì giữ chủ đề cũ).
  */
 class WordImporter
 {
@@ -44,7 +44,7 @@ class WordImporter
 
                 $word = $existing->get(mb_strtolower($row['term']));
                 if ($word) {
-                    $word->update([...$fromSource, 'topic' => $word->topic ?? $row['topic']]);
+                    $word->update([...$fromSource, 'topic' => $row['topic'] ?? $word->topic]);
                     $result['updated']++;
 
                     continue;

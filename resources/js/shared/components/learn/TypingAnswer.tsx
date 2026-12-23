@@ -24,7 +24,8 @@ export function TypingAnswer({
   expected: string;
   hintVi?: string;
   requireTones?: boolean;
-  onDone: (correct: boolean) => void;
+  /** `typed` là phần người học đã gõ, để ghi vào sổ lỗi sai. */
+  onDone: (correct: boolean, typed: string) => void;
 }) {
   const { lang, termFontClass, readingLabel } = useLanguage();
   const [value, setValue] = useState('');
@@ -38,7 +39,7 @@ export function TypingAnswer({
   function submit(e: FormEvent) {
     e.preventDefault();
     if (!checked) setChecked(true);
-    else onDone(correct);
+    else onDone(correct, value.trim());
   }
 
   return (

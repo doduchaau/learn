@@ -1,7 +1,7 @@
 import { useLanguage, otherLang, langName } from '@/lib/language';
 import { vi } from '@/lib/i18n';
 import { percent } from '@/lib/format';
-import type { Lang, LanguageProgress, Level, PathSummary } from '@/lib/types';
+import type { FocusSummary, Lang, LanguageProgress, Level, PathSummary } from '@/lib/types';
 import { PageHeader } from '@/components/PageHeader';
 import { Panel, PanelHeader } from '@/components/ui/Card';
 import { StatTile } from '@/components/ui/StatTile';
@@ -10,7 +10,7 @@ import { RingGauge } from '@/components/ui/RingGauge';
 import { LinkButton } from '@/components/ui/LinkButton';
 import { Badge } from '@/components/ui/Badge';
 import { Callout } from '@/components/ui/Callout';
-import { IconCheckBadge, IconFlame, IconMap, IconRefresh, IconSparkles } from '@/components/ui/Icons';
+import { IconCheckBadge, IconFlame, IconMap, IconRefresh, IconSparkles, IconTarget } from '@/components/ui/Icons';
 import { cn } from '@/lib/cn';
 
 const SESSION_STEPS = ['1. Ôn thẻ', '2. Từ mới', '3. Bài tập', '4. Lỗi sai'] as const;
@@ -19,10 +19,12 @@ export default function Today({
   progress,
   levels,
   path,
+  focus,
 }: {
   progress: Record<Lang, LanguageProgress>;
   levels: Level[];
   path: PathSummary;
+  focus: FocusSummary;
 }) {
   const { lang, href, name, nameInline } = useLanguage();
   const p = progress[lang];
@@ -211,6 +213,26 @@ export default function Today({
           </div>
         </Panel>
       </div>
+
+      <Panel className="mt-4">
+        <PanelHeader
+          title="Ôn chọn lọc"
+          subtitle="Ôn thêm ngoài lịch hằng ngày: thẻ đã học, kèm bài tập nếu ôn theo chủ đề."
+          icon={<IconTarget className="h-4 w-4" />}
+        />
+        <div className="flex flex-wrap gap-2 px-5 pb-5">
+          {focus.hard > 0 ? (
+            <LinkButton to={href('review/focus')} size="sm">Từ khó · {focus.hard} thẻ</LinkButton>
+          ) : (
+            <p className="w-full text-sm text-soft">Chưa có từ khó: thẻ quên từ 2 lần trở lên sẽ hiện ở đây.</p>
+          )}
+          {focus.topics.map((topic) => (
+            <LinkButton key={topic.name} to={href(`review/focus?topic=${encodeURIComponent(topic.name)}`)} variant="secondary" size="sm">
+              {topic.name} · {topic.cards > 0 ? `${topic.cards} thẻ` : 'bài tập'}
+            </LinkButton>
+          ))}
+        </div>
+      </Panel>
 
       {p.mistakeCount > 0 && (
         <Callout

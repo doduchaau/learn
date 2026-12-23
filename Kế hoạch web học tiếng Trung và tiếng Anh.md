@@ -152,6 +152,22 @@ Làm sớm hơn kế hoạch, lấy từ giai đoạn 2–4: nghe và chép, đ�
 bài đánh giá và báo cáo điểm, PWA. Phần ghi đã nối đủ: chấm thẻ, duyệt nghĩa, chữa lỗi sai,
 bài tập sai vào sổ, nộp bài đánh giá, xếp cấp, lưu cài đặt, đổi mật khẩu.
 
+**Phần còn lại của giai đoạn 2–4** (23/12/2026)
+
+- [x] HSK 3–6 và B1–C2, bài đọc hiểu đủ 12 cấp, thi thử HSK 3–6
+- [x] Thi thử TOEIC đủ bốn kỹ năng từ đề mẫu của ETS (`php artisan hoc:nhap-toeic`, 23/12/2026)
+- [x] Ôn từ khó và ôn theo chủ đề (công việc, IT, du lịch, ăn uống)
+- [x] Gõ sai và viết sai cũng vào sổ lỗi sai
+- [x] Viết tay theo nét, có chấm
+- [x] Ngữ pháp 48 điểm cho đủ 12 cấp, kèm bài tập
+- [x] Bài đầu vào và bài cuối cấp đo cả nghe, đọc, ngữ pháp; nút ôn lại phần yếu mở đúng dạng bài
+- [x] Lệnh sao lưu, lịch hằng đêm, giữ thêm một bản ở nơi khác
+- [ ] Bật lịch sao lưu trên máy chạy thật (Docker, hoặc tác vụ Windows)
+- [ ] Chạy thử `compose.yaml` trên máy có Docker
+- [ ] Dùng thật 7 ngày liên tục, và dùng thử trên điện thoại — việc của bạn
+
+Không làm: bảng `lessons`/`lesson_items`, vì chặng 50 từ và ôn theo chủ đề đã thay vai trò đó.
+
 ## Rủi ro và quyết định cần chốt
 
 Rủi ro lớn nhất là tốn thời gian làm nội dung hơn là viết mã.

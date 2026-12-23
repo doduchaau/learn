@@ -37,12 +37,15 @@ export default function Review({
   words,
   exercises,
   mistakes,
+  focus = null,
 }: {
   dueCards: CardModel[];
   newCards: CardModel[];
   words: Word[];
   exercises: Exercise[];
   mistakes: Mistake[];
+  /** Tên mục đang ôn chọn lọc ("Từ khó", "Du lịch"); null là phiên học hằng ngày. */
+  focus?: string | null;
 }) {
   const { lang, href } = useLanguage();
   // Mốc thời gian để đo mỗi lần chấm mất bao lâu, gửi kèm vào lịch sử ôn.
@@ -136,8 +139,8 @@ export default function Review({
       <SessionFrame>
         <Panel>
           <EmptyState
-            title={vi.today.allDone}
-            description="Không còn thẻ đến hạn cho ngôn ngữ này."
+            title={focus ? `Chưa có gì để ôn ở mục ${focus}` : vi.today.allDone}
+            description={focus ? 'Học thêm vài phiên rồi quay lại: mục này lấy từ những từ bạn đã học.' : 'Không còn thẻ đến hạn cho ngôn ngữ này.'}
             action={<LinkButton to={href('today')} variant="secondary">{vi.nav.today}</LinkButton>}
           />
         </Panel>
@@ -150,7 +153,7 @@ export default function Review({
     return (
       <SessionSummary
         title={vi.session.summary}
-        description="Xong phiên hôm nay."
+        description={focus ? `Xong lượt ôn: ${focus}.` : 'Xong phiên hôm nay.'}
         total={total}
         correct={log.correct}
         wrong={log.wrong}
@@ -166,15 +169,17 @@ export default function Review({
   }
 
   const activeLabel = STAGE_LABEL[stage];
+  // Ôn chọn lọc chỉ có một hai chặng, đừng bày cả những chặng trống của phiên hằng ngày.
+  const shownStages = focus ? stages.filter((s) => s.total > 0) : stages;
   const isReadingExercise = stage === 'practice' && practice[index]?.payload.type === 'reading';
 
   return (
     <SessionFrame wide={isReadingExercise}>
       <PageHeader
-        title={activeLabel}
+        title={focus ? `${focus} · ${stage === 'review' ? 'Ôn thẻ' : activeLabel}` : activeLabel}
         action={<Badge tone="accent" className="tabular-nums">{vi.session.progress(doneCount[stage] + 1, stages.find((s) => s.key === stage)?.total ?? 0)}</Badge>}
       />
-      <SessionProgress stages={stages} activeKey={stage} />
+      <SessionProgress stages={shownStages} activeKey={stage} />
 
       {stage === 'review' && renderCard(dueCards[index], 'review', dueCards.length)}
       {stage === 'new' && renderCard(newCards[index], 'new', newCards.length)}

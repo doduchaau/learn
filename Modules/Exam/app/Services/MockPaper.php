@@ -3,7 +3,7 @@
 namespace Modules\Exam\Services;
 
 /**
- * Đọc file đề, kiểm tra theo ma trận HSK, đánh số câu. Cũng lo việc giấu đáp án khi phát đề.
+ * Đọc file đề, kiểm tra theo cấu trúc HSK hoặc TOEIC, đánh số câu. Cũng lo việc giấu đáp án khi phát đề.
  * Hình dạng file đề ghi ở README, mục Thi thử.
  */
 class MockPaper
@@ -39,14 +39,15 @@ class MockPaper
     public static function skeleton(string $level): array
     {
         $parts = [];
-        foreach (HskBlueprint::parts($level) as $part) {
+        foreach (Blueprints::parts($level) as $part) {
             $item = match ($part['kind']) {
                 'hanzi' => ['prompt' => '', 'answer' => ['']],
-                'sentence', 'essay' => ['prompt' => '', 'sample' => ''],
+                'sentence', 'essay', 'speech' => ['prompt' => '', 'sample' => ''],
                 default => ['prompt' => '', 'options' => ['', '', '', ''], 'answer' => 'A', 'explain' => ''],
             };
+            [$man, $woman] = Blueprints::isToeic($level) ? ['M-Am', 'W-Am'] : ['男', '女'];
             $group = $part['skill'] === 'listening'
-                ? ['script' => [['who' => '男', 'text' => ''], ['who' => '女', 'text' => '']], 'items' => [$item]]
+                ? ['script' => [['who' => $man, 'text' => ''], ['who' => $woman, 'text' => '']], 'items' => [$item]]
                 : ['items' => [$item]];
             $parts[$part['key']] = array_fill(0, $part['count'], $group);
         }
@@ -91,8 +92,8 @@ class MockPaper
     private function build(): array
     {
         $level = $this->raw['level'] ?? '';
-        if (! in_array($level, HskBlueprint::levels(), true)) {
-            $this->errors[] = 'level phải là một trong: '.implode(', ', HskBlueprint::levels()).'.';
+        if (! in_array($level, Blueprints::levels(), true)) {
+            $this->errors[] = 'level phải là một trong: '.implode(', ', Blueprints::levels()).'.';
 
             return [[], 0];
         }
@@ -106,7 +107,7 @@ class MockPaper
         }
 
         $given = is_array($this->raw['parts'] ?? null) ? $this->raw['parts'] : [];
-        $blueprint = HskBlueprint::parts($level);
+        $blueprint = Blueprints::parts($level);
         foreach (array_diff(array_keys($given), array_column($blueprint, 'key')) as $unknown) {
             $this->errors[] = "Phần $unknown không có trong cấu trúc $level.";
         }
@@ -128,7 +129,7 @@ class MockPaper
             $parts[] = [...array_diff_key($part, ['count' => 1]), 'groups' => $groups];
         }
 
-        return [array_filter(['audio' => $audio, 'parts' => $parts]), $no];
+        return [array_filter(['exam' => Blueprints::isToeic($level) ? 'toeic' : null, 'audio' => $audio, 'parts' => $parts]), $no];
     }
 
     private function group(array $part, array $group, string $where, bool $wholeAudio, int &$no): array
@@ -198,7 +199,12 @@ class MockPaper
                 $out[$field] = $file;
             }
         }
-        foreach (['emoji', 'passage'] as $field) {
+        foreach (array_values((array) ($node['images'] ?? [])) as $i => $name) {
+            if (($file = $this->media($name, "$where, images ".($i + 1))) !== null) {
+                $out['images'][] = $file;
+            }
+        }
+        foreach (['emoji', 'passage', 'note'] as $field) {
             if (is_string($node[$field] ?? null) && trim($node[$field]) !== '') {
                 $out[$field] = trim($node[$field]);
             }
@@ -209,7 +215,11 @@ class MockPaper
 
                 continue;
             }
-            $out['script'][] = array_filter(['who' => $line['who'] ?? null, 'text' => trim($line['text'])]);
+            $out['script'][] = array_filter([
+                'who' => $line['who'] ?? null, 'text' => trim($line['text']),
+                // Số giây im lặng sau lời này, như băng thi thật.
+                'pause' => max(0, (int) ($line['pause'] ?? 0)),
+            ]);
         }
 
         return $out;

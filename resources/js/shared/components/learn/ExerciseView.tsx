@@ -17,8 +17,10 @@ export function ExerciseView({
 }) {
   switch (payload.type) {
     case 'multiple_choice':
+    case 'listening':
       return <MultipleChoice payload={payload} onDone={onDone} />;
     case 'fill_blank':
+    case 'grammar':
       return <FillBlank payload={payload} onDone={onDone} />;
     case 'sentence_order':
       return <SentenceOrder payload={payload} onDone={onDone} />;

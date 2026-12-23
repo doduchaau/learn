@@ -141,4 +141,9 @@ Lộ trình theo năng lực (trang `/zh/roadmap`, `/en/roadmap`) đã xong ngà
 tự lên cấp, dò từ cấp dưới, và lối vào bài kiểm tra đầu vào ở Hôm nay và Cài đặt.
 
 Câu ví dụ, bài tập và icon PNG cho iOS cũng đã xong ngày 23/12/2026. Còn chuyển sang MySQL khi bạn
-bật Laragon, và soạn thêm bài đọc hiểu.
+bật Laragon.
+
+## H. Phần còn lại của kế hoạch — làm xong ngày 23/12/2026
+
+Ôn từ khó và theo chủ đề, viết chữ có chấm nét, 48 điểm ngữ pháp, bài kiểm tra đo đủ bốn kỹ năng, gõ sai vào sổ lỗi,
+sao lưu hằng đêm và cấu hình Docker. Chi tiết và việc còn lại nằm ở mục "Phần còn lại của giai đoạn 2–4" trong file kế hoạch.

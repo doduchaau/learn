@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/lib/language';
+import { playScript } from '@/lib/examVoice';
 import { lacksVoice, speakLines } from '@/lib/speech';
 import { cn } from '@/lib/cn';
 import type { MockGroup, MockOption, MockStimulus } from '@/lib/types';
@@ -43,7 +44,7 @@ export function ListenButton({
       stop.current = () => audio.pause();
       void audio.play().catch(done);
     } else {
-      stop.current = speakLines(source.script ?? [], lang, done);
+      stop.current = lang === 'en' ? playScript(source.script ?? [], done) : speakLines(source.script ?? [], lang, done);
     }
     const stopMine = stop.current;
     stopCurrent = () => { stopMine(); done(); };
@@ -58,7 +59,7 @@ export function ListenButton({
         {playing ? 'Đang phát…' : 'Nghe'}
       </Button>
       {noVoice ? (
-        <span className="text-xs text-[hsl(var(--bad))]">Máy này chưa cài giọng đọc tiếng Trung nên không nghe được câu này.</span>
+        <span className="text-xs text-[hsl(var(--bad))]">Máy này chưa cài giọng đọc {lang === 'en' ? 'tiếng Anh' : 'tiếng Trung'} nên không nghe được câu này.</span>
       ) : (
         playsLeft !== undefined && <span className="text-xs text-soft">Còn {playsLeft} lượt nghe</span>
       )}

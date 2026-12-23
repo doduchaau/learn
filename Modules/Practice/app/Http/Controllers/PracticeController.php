@@ -17,12 +17,16 @@ use Modules\Practice\Services\MistakeBook;
 /** Bài tập và sổ lỗi sai. */
 class PracticeController extends Controller
 {
-    public function index(string $lang): Response
+    private const FILTERS = ['multiple_choice', 'listening', 'reading', 'grammar'];
+
+    public function index(Request $request, string $lang): Response
     {
         $set = new ExerciseSet(Learner::settings(), $lang);
 
         return Inertia::render('Practice/Practice', [
             'title' => 'Bài tập',
+            // Báo cáo điểm dẫn thẳng tới dạng bài của phần yếu.
+            'initialFilter' => in_array($request->query('dang'), self::FILTERS, true) ? $request->query('dang') : 'all',
             'exercises' => $set->forPractice()->map(fn (Exercise $e) => $e->toPayload())->values(),
             'typingWords' => $set->typingWords()->map(fn (Word $w) => $w->toPayload())->values(),
         ]);
@@ -48,6 +52,21 @@ class PracticeController extends Controller
         ])['yourAnswer'] ?? null;
 
         MistakeBook::record(Learner::current(), $lang, $exercise, $yourAnswer);
+
+        return back();
+    }
+
+    /** Gõ sai, hoặc viết sai nét một từ: cũng vào sổ lỗi sai. */
+    public function wrongWord(Request $request, string $lang, Word $word): RedirectResponse
+    {
+        abort_unless($word->language === $lang, 404);
+
+        $data = $request->validate([
+            'kind' => ['required', 'in:typing,writing'],
+            'yourAnswer' => ['nullable', 'string', 'max:200'],
+        ]);
+
+        MistakeBook::recordWord(Learner::current(), $lang, $word, $data['kind'], $data['yourAnswer'] ?? null);
 
         return back();
     }

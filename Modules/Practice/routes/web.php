@@ -9,4 +9,5 @@ Route::middleware(['auth', 'lang'])->prefix('{lang}')->name('practice.')->group(
     Route::patch('mistakes/{mistake}', [PracticeController::class, 'recheck'])->name('mistakes.recheck');
     // Làm sai một câu thì câu đó vào sổ lỗi sai.
     Route::post('practice/{exercise}/wrong', [PracticeController::class, 'wrong'])->name('wrong');
+    Route::post('practice/words/{word}/wrong', [PracticeController::class, 'wrongWord'])->name('wrong-word');
 });

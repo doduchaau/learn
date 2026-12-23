@@ -12,6 +12,7 @@ use Modules\Content\Models\Level;
 use Modules\Core\Models\PlacementAttempt;
 use Modules\Core\Services\Learner;
 use Modules\Core\Services\Placement;
+use Modules\Review\Services\FocusReview;
 use Modules\Review\Services\LevelPath;
 use Modules\Stats\Services\Progress;
 use Modules\Stats\Services\Roadmap;
@@ -27,6 +28,7 @@ class CoreController extends Controller
             'progress' => Progress::bothLanguages(),
             'levels' => Progress::levels($lang),
             'path' => (new Roadmap(Learner::settings(), $lang))->summary(),
+            'focus' => (new FocusReview(Learner::settings(), $lang))->summary(),
         ]);
     }
 

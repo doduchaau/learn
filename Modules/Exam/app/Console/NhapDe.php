@@ -6,20 +6,20 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 use JsonException;
 use Modules\Exam\Models\MockExam;
-use Modules\Exam\Services\HskBlueprint;
+use Modules\Exam\Services\Blueprints;
 use Modules\Exam\Services\MockPaper;
 
 /**
  * Nhập đề thi thử từ file JSON. Âm thanh và tranh để cùng thư mục với file đề,
- * lệnh tự chép sang public/de-thi/<slug>. Đề sai cấu trúc thì báo hết lỗi và không ghi gì.
+ * lệnh tự chép sang public/de-thi/<slug> (đề TOEIC: storage/app/private/de-thi/<slug>). Đề sai cấu trúc thì báo hết lỗi và không ghi gì.
  */
 class NhapDe extends Command
 {
     protected $signature = 'hoc:nhap-de
         {file?* : File đề .json, bỏ trống thì nhập các đề mẫu đi kèm}
-        {--mau= : Tạo file đề trống đúng cấu trúc một cấp, ví dụ --mau=HSK4}';
+        {--mau= : Tạo file đề trống đúng cấu trúc một cấp, ví dụ --mau=HSK4 hoặc --mau=TOEIC-LR}';
 
-    protected $description = 'Nhập đề thi thử HSK, hoặc tạo file đề trống để điền';
+    protected $description = 'Nhập đề thi thử HSK hoặc TOEIC, hoặc tạo file đề trống để điền';
 
     public function handle(): int
     {
@@ -66,7 +66,7 @@ class NhapDe extends Command
         }
 
         if ($media !== []) {
-            $target = public_path("de-thi/{$raw['slug']}");
+            $target = Blueprints::mediaFolder($raw['level'], $raw['slug']);
             File::ensureDirectoryExists($target);
             foreach ($media as $name) {
                 File::copy("$folder/$name", "$target/$name");
@@ -74,12 +74,12 @@ class NhapDe extends Command
         }
 
         MockExam::updateOrCreate(['slug' => $raw['slug']], [
-            'language' => 'zh',
+            'language' => Blueprints::language($raw['level']),
             'level_code' => $raw['level'],
             'title' => $raw['title'],
             'source' => ($raw['source'] ?? '') ?: null,
             'is_sample' => (bool) ($raw['sample'] ?? false),
-            'duration_min' => max(1, (int) ($raw['durationMin'] ?? HskBlueprint::duration($raw['level']))),
+            'duration_min' => max(1, (int) ($raw['durationMin'] ?? Blueprints::duration($raw['level']))),
             'question_count' => $count,
             'content' => $content,
         ]);
@@ -91,8 +91,8 @@ class NhapDe extends Command
     private function skeleton(): int
     {
         $level = strtoupper($this->option('mau'));
-        if (! in_array($level, HskBlueprint::levels(), true)) {
-            $this->error('Chỉ có khung cho '.implode(', ', HskBlueprint::levels()).'.');
+        if (! in_array($level, Blueprints::levels(), true)) {
+            $this->error('Chỉ có khung cho '.implode(', ', Blueprints::levels()).'.');
 
             return self::FAILURE;
         }

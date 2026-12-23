@@ -1,0 +1,71 @@
+# Chạy thật: docker compose --env-file .env.production up -d --build
+# Cách tạo .env.production và lần cài đầu: xem mục "Triển khai bằng Docker" trong README.
+x-app: &app
+  build: .
+  image: hoc-trung-anh
+  restart: unless-stopped
+  environment: &env
+    APP_ENV: production
+    APP_DEBUG: "false"
+    APP_KEY: ${APP_KEY:?Thiếu APP_KEY}
+    APP_URL: ${APP_URL:-http://localhost:8080}
+    APP_LOCALE: vi
+    APP_FALLBACK_LOCALE: vi
+    LOG_CHANNEL: stderr
+    DB_CONNECTION: mysql
+    DB_HOST: db
+    DB_DATABASE: hoc_trung_anh
+    DB_USERNAME: hoc
+    DB_PASSWORD: ${DB_PASSWORD:?Thiếu DB_PASSWORD}
+    SESSION_DRIVER: database
+    CACHE_STORE: database
+    BACKUP_PATH: /backup
+    BACKUP_KEEP: ${BACKUP_KEEP:-14}
+    MYSQLDUMP_PATH: mariadb-dump
+    # Chứng chỉ của MySQL trong mạng nội bộ Docker là tự ký.
+    MYSQLDUMP_OPTIONS: --skip-ssl-verify-server-cert
+  volumes:
+    - storage:/app/storage/app
+    - hanzi:/app/public/hanzi
+    - de-thi:/app/public/de-thi
+    - ${BACKUP_DIR:-./sao-luu}:/backup
+
+services:
+  app:
+    <<: *app
+    ports:
+      # Chỉ mở cho chính máy này; vào từ ngoài thì đi qua VPN hoặc tunnel.
+      - "${APP_BIND:-127.0.0.1:8080}:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  scheduler:
+    <<: *app
+    command: php artisan schedule:work
+    depends_on:
+      app:
+        condition: service_started
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: hoc_trung_anh
+      MYSQL_USER: hoc
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u hoc -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  mysql:
+  storage:
+  hanzi:
+  de-thi:

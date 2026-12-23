@@ -9,9 +9,8 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { RingGauge } from '@/components/ui/RingGauge';
-import { OptionButton } from '@/components/ui/OptionList';
 import { SessionFrame } from '@/components/learn/SessionShell';
-import { cn } from '@/lib/cn';
+import { TestQuestion } from '@/components/learn/TestQuestion';
 
 /**
  * Kiểm tra đầu vào: mỗi cấp ít nhất năm câu, chấm ở server rồi ghi trình độ vào hồ sơ.
@@ -28,7 +27,7 @@ export default function Placement({
   attempt: PlacementAttempt | null;
   chosenLevelId: number | null;
 }) {
-  const { href, termFontClass, nameInline } = useLanguage();
+  const { href, nameInline } = useLanguage();
   const total = questions.length;
 
   // Có kết quả cũ thì hiện luôn; bấm "Làm lại" mới vào bài.
@@ -188,21 +187,8 @@ export default function Placement({
       />
       <ProgressBar value={step} max={total} label="Tiến độ kiểm tra đầu vào" className="mb-5" />
 
-      <Panel className="animate-card-enter p-5 sm:p-6">
-        <p className={cn('py-4 text-center text-3xl font-semibold text-ink sm:text-4xl', termFontClass)}>{payload.prompt}</p>
-        <ul className="mt-4 space-y-2">
-          {payload.options.map((opt, i) => (
-            <li key={opt}>
-              <OptionButton
-                letter={String.fromCharCode(65 + i)}
-                disabled={sending}
-                onClick={() => answer(i)}
-              >
-                {opt}
-              </OptionButton>
-            </li>
-          ))}
-        </ul>
+      <Panel key={step} className="animate-card-enter p-5 sm:p-6">
+        <TestQuestion payload={payload} disabled={sending} onPick={answer} />
       </Panel>
 
       <div className="mt-4 flex justify-between gap-2">

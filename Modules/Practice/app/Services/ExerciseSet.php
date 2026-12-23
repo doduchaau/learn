@@ -2,6 +2,7 @@
 
 namespace Modules\Practice\Services;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Modules\Content\Models\Exercise;
 use Modules\Content\Models\Level;
@@ -18,13 +19,16 @@ class ExerciseSet
     /** Trang Bài tập: mỗi dạng một lượt vừa sức. */
     private const PRACTICE = [
         'multiple_choice' => 10, 'fill_blank' => 10, 'sentence_order' => 10, 'matching' => 5,
-        'dictation' => 10, 'reading' => 3, 'speaking' => 10,
+        'listening' => 10, 'dictation' => 10, 'grammar' => 10, 'reading' => 3, 'speaking' => 10,
     ];
 
     /** Phần bài tập trong phiên học ngày: ngắn thôi, còn ôn thẻ và từ mới nữa. */
     private const SESSION = [
-        'multiple_choice' => 4, 'fill_blank' => 3, 'sentence_order' => 2, 'matching' => 1, 'dictation' => 1,
+        'multiple_choice' => 4, 'fill_blank' => 3, 'sentence_order' => 2, 'matching' => 1, 'listening' => 1, 'dictation' => 1, 'grammar' => 1,
     ];
+
+    /** Ôn theo chủ đề: chỉ những dạng bám vào một từ cụ thể. */
+    private const TOPIC = ['multiple_choice' => 6, 'fill_blank' => 4, 'sentence_order' => 2, 'listening' => 2];
 
     private const TYPING = 10;
 
@@ -43,6 +47,15 @@ class ExerciseSet
         return $this->pick(self::SESSION);
     }
 
+    /** Bài tập về các từ của một chủ đề, không vượt quá cấp đang học. */
+    public function forTopic(string $topic): Collection
+    {
+        $words = Word::language($this->language)->where('topic', $topic)
+            ->whereIn('level_id', Level::where('language', $this->language)->where('order', '<=', $this->levelOrder())->select('id'));
+
+        return $this->pick(self::TOPIC, fn (Builder $query) => $query->whereIn('word_id', $words->select('id')));
+    }
+
     /** Từ cho bài gõ đáp án. Bỏ từ có hai cách đọc vì không biết đòi gõ cách nào. */
     public function typingWords(): Collection
     {
@@ -54,10 +67,11 @@ class ExerciseSet
     }
 
     /** @param  array<string, int>  $quota  dạng bài => số bài */
-    private function pick(array $quota): Collection
+    private function pick(array $quota, ?callable $only = null): Collection
     {
         $byType = collect($quota)->map(fn (int $limit, string $type) => Exercise::language($this->language)
             ->where('type', $type)
+            ->when($only !== null, $only ?? fn () => null)
             ->orderByRaw($this->tierSql('exercises.word_id'), $this->tierBindings())
             ->orderByRaw($this->dailyShuffleSql('exercises.id'))
             ->limit($limit * self::SPARE)->get()
@@ -77,10 +91,14 @@ class ExerciseSet
 
     private function tierBindings(): array
     {
-        $levelId = $this->settings->level_ids[$this->language] ?? null;
-        $order = $levelId ? Level::whereKey($levelId)->value('order') : 1;
+        return [$this->settings->user_id, $this->language, $this->language, $this->levelOrder()];
+    }
 
-        return [$this->settings->user_id, $this->language, $this->language, $order];
+    private function levelOrder(): int
+    {
+        $levelId = $this->settings->level_ids[$this->language] ?? null;
+
+        return $levelId ? Level::whereKey($levelId)->value('order') : 1;
     }
 
     private function dailyShuffleSql(string $column): string

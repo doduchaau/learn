@@ -80,7 +80,7 @@ class ContentController extends Controller
     {
         return Inertia::render('Content/Grammar', [
             'title' => 'Ngữ pháp',
-            'grammar' => GrammarPoint::language($lang)->orderBy('level_id')->get()
+            'grammar' => GrammarPoint::language($lang)->orderBy('level_id')->orderBy('id')->get()
                 ->map(fn (GrammarPoint $g) => $g->toPayload())->values(),
             'levels' => Progress::levels($lang),
         ]);

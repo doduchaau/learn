@@ -5,7 +5,9 @@ namespace Modules\Exam\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\File;
 use Modules\Exam\Services\MockGrader;
+use Modules\Exam\Services\MockPaper;
 
 class MockAttempt extends Model
 {
@@ -43,14 +45,40 @@ class MockAttempt extends Model
     /** Lưu bài đang làm. Đã nộp hoặc quá giờ thì không nhận nữa. */
     public function saveAnswers(array $answers): void
     {
-        if ($this->finished_at === null && now()->lte($this->expires_at->copy()->addSeconds(self::GRACE))) {
+        if ($this->isOpen()) {
             $this->update(['answers' => MockGrader::clean($this->content, $answers)]);
         }
+    }
+
+    public function isOpen(): bool
+    {
+        return $this->finished_at === null && now()->lte($this->expires_at->copy()->addSeconds(self::GRACE));
+    }
+
+    /** Bài nói được ghi thành file; có file tức là đã trả lời. */
+    public function recordingPath(int $no): string
+    {
+        return config('exam.recordings')."/{$this->id}/$no.webm";
+    }
+
+    /** @return list<int> số các câu nói đã ghi âm */
+    public function recorded(): array
+    {
+        $numbers = [];
+        foreach (MockPaper::items($this->content) as $no => ['part' => $part]) {
+            if ($part['kind'] === 'speech' && File::exists($this->recordingPath($no))) {
+                $numbers[] = $no;
+            }
+        }
+
+        return $numbers;
     }
 
     public function finish(): void
     {
         if ($this->finished_at === null) {
+            // Gộp lúc nộp chứ không lúc tải file lên: hai lần ghi cùng lúc sẽ đè mất câu trả lời của nhau.
+            $this->answers = $this->answers + array_fill_keys($this->recorded(), 'ghi-am');
             $this->update(['finished_at' => now()->min($this->expires_at)] + $this->graded());
         }
     }
@@ -63,7 +91,7 @@ class MockAttempt extends Model
         }
     }
 
-    /** @param  array<int, int>  $scores  số câu => phần trăm */
+    /** @param  array<int, int|list<int>>  $scores  số câu => phần trăm (HSK) hoặc điểm từng tiêu chí (TOEIC) */
     public function selfGrade(array $scores): void
     {
         $this->self_scores = $scores + $this->self_scores;

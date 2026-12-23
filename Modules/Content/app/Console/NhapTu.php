@@ -8,6 +8,7 @@ use Illuminate\Support\LazyCollection;
 use Modules\Content\Models\Level;
 use Modules\Content\Services\Import\Cedict;
 use Modules\Content\Services\Import\CefrList;
+use Modules\Content\Services\Import\GrammarImporter;
 use Modules\Content\Services\Import\Ipa;
 use Modules\Content\Services\Import\SentenceImporter;
 use Modules\Content\Services\Import\WordImporter;
@@ -42,7 +43,7 @@ class NhapTu extends Command
         ],
     ];
 
-    public function handle(WordImporter $importer, SentenceImporter $sentenceImporter): int
+    public function handle(WordImporter $importer, SentenceImporter $sentenceImporter, GrammarImporter $grammarImporter): int
     {
         $languages = $this->argument('ngon-ngu') ? [$this->argument('ngon-ngu')] : ['zh', 'en'];
         if (array_diff($languages, ['zh', 'en'])) {
@@ -71,7 +72,8 @@ class NhapTu extends Command
                     [...$this->bundled("cau-{$language}.tsv"), ...$this->bundled("cau-tatoeba-{$language}.tsv")],
                     fn (array $row) => in_array($row['level'], $levels, true),
                 )));
-                $this->info("$language: thêm {$result['created']} từ, cập nhật {$result['updated']} từ, {$sentences} câu ví dụ.");
+                $grammar = $grammarImporter->import($language, $levels);
+                $this->info("$language: thêm {$result['created']} từ, cập nhật {$result['updated']} từ, {$sentences} câu ví dụ, {$grammar} điểm ngữ pháp.");
             }
         } catch (RuntimeException $e) {
             $this->error($e->getMessage());
@@ -104,6 +106,7 @@ class NhapTu extends Command
         ));
         $classifiers = array_column($this->bundled('luong-tu.tsv'), 'classifiers', 'term');
         $ranks = array_column($this->bundled('tan-suat-zh.tsv'), 'rank', 'term');
+        $topics = $this->topics('zh');
         $cedict = new Cedict($this->source('cedict.txt.gz'), array_column($list, 'term'));
 
         $rows = [];
@@ -120,7 +123,7 @@ class NhapTu extends Command
                 'reading' => $item['reading'],
                 'meaning_vi' => $item['meaning_vi'],
                 'meaning_en' => $entry['meaning'] ?? null,
-                'topic' => null,
+                'topic' => $topics[$item['term']] ?? null,
                 'extra' => array_filter([
                     'pinyin' => $item['reading'],
                     'traditional' => $entry['traditional'] ?? null,
@@ -150,6 +153,7 @@ class NhapTu extends Command
         }
 
         $ranks = array_column($this->bundled('tan-suat-en.tsv'), 'rank', 'term');
+        $topics = $this->topics('en');
 
         $rows = [];
         $noMeaning = [];
@@ -173,7 +177,7 @@ class NhapTu extends Command
                 'reading' => $reading ?? '',
                 'meaning_vi' => $meaning,
                 'meaning_en' => null,
-                'topic' => $entry['topic'],
+                'topic' => $topics[mb_strtolower($entry['term'])] ?? $entry['topic'],
                 'extra' => array_filter([
                     'ipa' => $reading,
                     'pos' => implode(', ', $entry['pos']),
@@ -240,6 +244,17 @@ class NhapTu extends Command
                 gzclose($handle);
             }
         });
+    }
+
+    /** @return array<string, string> từ => chủ đề; từ nằm ở hai chủ đề thì lấy chủ đề đứng trước */
+    private function topics(string $language): array
+    {
+        $topics = [];
+        foreach ($this->bundled("chu-de-{$language}.tsv") as $row) {
+            $topics += array_fill_keys(explode('|', $row['terms']), $row['topic']);
+        }
+
+        return $topics;
     }
 
     /** File TSV đi kèm module, dòng đầu là tên cột. */

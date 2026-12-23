@@ -9,6 +9,7 @@ use Modules\Content\Models\Level;
 use Modules\Core\Services\Learner;
 use Modules\Exam\Models\ExamAttempt;
 use Modules\Exam\Models\ExamTemplate;
+use Modules\Practice\Services\QuestionBank;
 
 /**
  * Dựng và chấm một bài đánh giá.
@@ -23,6 +24,11 @@ class ExamPaper
     /** Bài cuối cấp quyết định việc lên cấp nên hỏi nhiều hơn cho bớt may rủi. */
     public const FINAL_QUESTIONS = 20;
 
+    /** Bài cuối cấp hỏi mỗi kỹ năng bao nhiêu câu. */
+    private const FINAL_SECTIONS = ['vocabulary' => 8, 'listening' => 4, 'reading' => 4, 'grammar' => 4];
+
+    private const FINAL_MINUTES = 20;
+
     /**
      * Đề của một mẫu: mỗi câu kèm phần thi mà nó thuộc về.
      *
@@ -31,21 +37,15 @@ class ExamPaper
     public static function questions(ExamTemplate $template): Collection
     {
         $limit = $template->is_final ? self::FINAL_QUESTIONS : self::MAX_QUESTIONS;
-        $bank = Exercise::language($template->language)->meaningChoice();
-        $atLevel = (clone $bank)->whereIn('level_id', Level::where('language', $template->language)
-            ->where('code', $template->level_code)->select('id'));
+        $levelId = Level::where('language', $template->language)->where('code', $template->level_code)->value('id');
+        $atLevel = Exercise::language($template->language)->meaningChoice()->where('level_id', $levelId)->exists();
 
         // Mỗi lượt một đề khác; lượt mới chỉ được ghi sau khi chấm nên lúc chấm ra đúng đề đã phát.
         $seed = ExamAttempt::forUser(Learner::id(), $template->language)
             ->where('template_id', $template->id)->count();
 
         // Cấp chưa có nội dung thì tạm lấy câu của mọi cấp.
-        $pool = ($atLevel->exists() ? $atLevel : $bank)
-            ->shuffled($seed)->limit($limit)->get();
-
-        if ($pool->isEmpty()) {
-            return collect();
-        }
+        $bank = new QuestionBank($template->language, $atLevel ? $levelId : null, $seed);
 
         $declared = collect($template->sections)->sum('questionCount');
         $wanted = min($limit, max(1, $declared));
@@ -63,12 +63,23 @@ class ExamPaper
                 $share = $wanted - $questions->count();
             }
 
+            // Kỹ năng nào thiếu câu thì bù bằng từ vựng, hết cả từ vựng mới lặp lại.
+            $used = $questions->pluck('exercise.id')->all();
+            $pool = $bank->take($section['key'], $share, $used);
+            $pool = $pool->concat($bank->take('vocabulary', $share - $pool->count(), [...$used, ...$pool->pluck('id')]));
+            if ($pool->isEmpty()) {
+                $pool = $bank->take('vocabulary', $share);
+            }
+            if ($pool->isEmpty()) {
+                return collect();
+            }
+
             for ($n = 0; $n < $share; $n++) {
                 $questions->push([
                     'position' => $position,
                     'sectionKey' => $section['key'],
                     'sectionLabel' => $section['label'],
-                    'exercise' => $pool[$position % $pool->count()],
+                    'exercise' => $pool[$n % $pool->count()],
                 ]);
                 $position++;
             }
@@ -95,11 +106,11 @@ class ExamPaper
                 ['language' => $language, 'name' => "Kiểm tra cuối cấp {$label}"],
                 [
                     'level_code' => $level->code,
-                    'sections' => [[
-                        'key' => 'vocabulary', 'label' => 'Từ vựng',
-                        'questionCount' => self::FINAL_QUESTIONS, 'durationMin' => 10,
-                    ]],
-                    'duration_min' => 10,
+                    'sections' => collect(self::FINAL_SECTIONS)->map(fn (int $count, string $skill) => [
+                        'key' => $skill, 'label' => QuestionBank::SKILLS[$skill],
+                        'questionCount' => $count, 'durationMin' => intdiv(self::FINAL_MINUTES, count(self::FINAL_SECTIONS)),
+                    ])->values()->all(),
+                    'duration_min' => self::FINAL_MINUTES,
                     'pass_score' => 70,
                     'total_score' => 100,
                     'is_final' => true,

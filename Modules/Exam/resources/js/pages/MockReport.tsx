@@ -39,7 +39,7 @@ export default function MockReport({
 }: {
   attempt: MockAttempt;
   exam: MockExam;
-  skills: Record<MockSkill, string>;
+  skills: Partial<Record<MockSkill, string>>;
   pass: { total: number; skill: number };
   content: MockContent;
   answers: MockAnswers;
@@ -56,7 +56,7 @@ export default function MockReport({
     .filter(({ item }) => answers[item.no] !== undefined);
   const allMarked = written.every(({ item }) => marks[item.no] !== undefined);
 
-  const low = (Object.keys(skills) as MockSkill[]).filter((s) => attempt.scores[s] < pass.skill);
+  const low = (Object.keys(skills) as MockSkill[]).filter((s) => (attempt.scores[s] ?? 0) < pass.skill);
   const verdict = attempt.passed === null
     ? 'Chấm xong bài viết bên dưới mới có kết quả cuối.'
     : attempt.passed
@@ -101,9 +101,9 @@ export default function MockReport({
                 <span className="text-soft tabular-nums">{attempt.scores[skill]}/100</span>
               </div>
               <ProgressBar
-                value={attempt.scores[skill]}
+                value={attempt.scores[skill] ?? 0}
                 max={100}
-                tone={attempt.scores[skill] >= pass.skill ? 'good' : 'accent'}
+                tone={(attempt.scores[skill] ?? 0) >= pass.skill ? 'good' : 'accent'}
                 label={`Điểm ${skills[skill]}`}
               />
             </li>

@@ -40,6 +40,8 @@ class InertiaPagesExistTest extends TestCase
             // Chỉ trang xem được; route gửi dữ liệu (PATCH) không trả trang Inertia.
             ->filter(fn ($route) => in_array('GET', $route->methods(), true))
             ->map(fn ($route) => $route->uri())
+            // Hai đường dẫn này trả file (hình của đề, bản ghi âm), kiểm ở ToeicTest.
+            ->reject(fn (string $uri) => str_contains($uri, 'mock/media/') || str_contains($uri, '/recordings/'))
             // Trang đăng nhập chỉ mở khi chưa đăng nhập, kiểm riêng ở LanguageRoutingTest.
             ->filter(fn (string $uri) => str_starts_with($uri, '{lang}/'))
             ->map(fn (string $uri) => '/'.str_replace(

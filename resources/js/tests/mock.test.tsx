@@ -132,8 +132,8 @@ describe('Trang Thi thử', () => {
     expect(screen.getByText('Chờ chấm bài viết')).toBeInTheDocument();
   });
 
-  it('tiếng Anh báo chưa có đề', () => {
+  it('ngôn ngữ chưa có cấu trúc đề thì báo trống', () => {
     renderAt('/en/mock', <MockExams {...props} structures={[]} exams={[]} running={[]} attempts={[]} />);
-    expect(screen.getByText('Chưa có thi thử cho tiếng Anh')).toBeInTheDocument();
+    expect(screen.getByText('Chưa có thi thử')).toBeInTheDocument();
   });
 });

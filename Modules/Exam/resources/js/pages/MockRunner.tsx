@@ -1,9 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { router } from '@inertiajs/react';
+import { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '@/lib/language';
 import { vi } from '@/lib/i18n';
 import { clockFromSeconds } from '@/lib/format';
-import { silentVisit } from '@/lib/silentVisit';
+import { useMockAttempt, useSecondsUntil } from '@/lib/useMockAttempt';
 import { cn } from '@/lib/cn';
 import type { MockAnswers, MockContent, MockExam, MockGroup, MockItem, MockPart, MockSkill } from '@/lib/types';
 import { PageHeader } from '@/components/PageHeader';
@@ -15,9 +14,8 @@ import { TextInput, inputClassName } from '@/components/ui/Input';
 import { SessionFrame } from '@/components/learn/SessionShell';
 import { ListenButton, OptionBank, Passage, Picture, letterOf } from '@/components/learn/MockQuestion';
 
-const SKILL_LABEL: Record<MockSkill, string> = { listening: 'Nghe hiểu', reading: 'Đọc hiểu', writing: 'Viết' };
+const SKILL_LABEL: Partial<Record<MockSkill, string>> = { listening: 'Nghe hiểu', reading: 'Đọc hiểu', writing: 'Viết' };
 const MAX_PLAYS = 2;
-const SAVE_DELAY = 800;
 
 /**
  * Phòng thi thử. Mỗi màn hình là một nhóm câu, như một khối trên đề giấy.
@@ -43,36 +41,13 @@ export default function MockRunner({
     () => content.parts.flatMap((part) => part.groups.map((group) => ({ part, group }))),
     [content],
   );
-  const [answers, setAnswers] = useState<MockAnswers>(saved);
+  const { answers, answer, submit, sending, isDone } = useMockAttempt(url, saved);
   const [index, setIndex] = useState(0);
   const [plays, setPlays] = useState<Record<string, number>>({});
   const [confirming, setConfirming] = useState(false);
-  const [sending, setSending] = useState(false);
 
-  // Đếm theo mốc giờ chứ không trừ dần: tab chạy nền vẫn đúng giờ.
   const [deadline] = useState(() => Date.now() + initialSeconds * 1000);
-  const [secondsLeft, setSecondsLeft] = useState(initialSeconds);
-  useEffect(() => {
-    const id = window.setInterval(() => setSecondsLeft(Math.max(0, Math.round((deadline - Date.now()) / 1000))), 1000);
-    return () => window.clearInterval(id);
-  }, [deadline]);
-
-  const saveTimer = useRef<number | undefined>(undefined);
-  const answer = useCallback((no: number, value: number | string) => setAnswers((a) => ({ ...a, [no]: value })), []);
-
-  useEffect(() => {
-    if (answers === saved || sending) return;
-    saveTimer.current = window.setTimeout(() => router.patch(url, { answers }, silentVisit), SAVE_DELAY);
-    return () => window.clearTimeout(saveTimer.current);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [answers]);
-
-  const submit = useCallback(() => {
-    window.clearTimeout(saveTimer.current);
-    setSending(true);
-    router.post(url, { answers }, { onFinish: () => setSending(false) });
-  }, [answers, url]);
-
+  const secondsLeft = useSecondsUntil(deadline) ?? 0;
   const timeUp = secondsLeft === 0;
   useEffect(() => {
     if (timeUp && !sending) submit();
@@ -80,7 +55,6 @@ export default function MockRunner({
   }, [timeUp]);
 
   const { part, group } = pages[index];
-  const isDone = (no: number) => answers[no] !== undefined && answers[no] !== '';
   const numbers = pages.flatMap((p) => p.group.items.map((i) => i.no));
   const doneCount = numbers.filter(isDone).length;
   const go = (next: number) => {

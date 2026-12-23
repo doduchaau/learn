@@ -11,8 +11,8 @@ import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ProgressBar } from '@/components/ui/ProgressBar';
-import { OptionButton } from '@/components/ui/OptionList';
 import { SessionFrame } from '@/components/learn/SessionShell';
+import { TestQuestion } from '@/components/learn/TestQuestion';
 
 /**
  * Làm bài đánh giá: đồng hồ đếm ngược, chuyển câu tự do, không lộ đáp án.
@@ -20,7 +20,7 @@ import { SessionFrame } from '@/components/learn/SessionShell';
  * đáp án đã chọn theo vị trí câu.
  */
 export default function ExamRunner({ template, questions }: { template: ExamTemplate; questions: ExamQuestion[] }) {
-  const { lang, termFontClass } = useLanguage();
+  const { lang } = useLanguage();
 
   // Đáp án theo vị trí câu, đúng khoá mà server dùng để chấm.
   const [answers, setAnswers] = useState<Record<number, number>>({});
@@ -82,20 +82,11 @@ export default function ExamRunner({ template, questions }: { template: ExamTemp
                 <p className="text-[11px] font-semibold tracking-wider text-soft uppercase">Câu {index + 1}/{questions.length}</p>
                 {current.sectionLabel && <Badge>{current.sectionLabel}</Badge>}
               </div>
-              <p className={cn('mt-4 py-3 text-center text-3xl font-semibold text-ink sm:text-4xl', termFontClass)}>{payload.prompt}</p>
-              <ul className="mt-5 space-y-2">
-                {payload.options.map((opt, i) => (
-                  <li key={opt}>
-                    <OptionButton
-                      letter={String.fromCharCode(65 + i)}
-                      state={answers[current.position] === i ? 'selected' : 'idle'}
-                      onClick={() => setAnswers((a) => ({ ...a, [current.position]: i }))}
-                    >
-                      {opt}
-                    </OptionButton>
-                  </li>
-                ))}
-              </ul>
+              <TestQuestion
+                payload={payload}
+                picked={answers[current.position]}
+                onPick={(choice) => setAnswers((a) => ({ ...a, [current.position]: choice }))}
+              />
             </Panel>
           )}
 

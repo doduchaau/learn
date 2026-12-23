@@ -10,7 +10,10 @@ export type ExerciseType =
   | 'typing'
   | 'dictation'
   | 'reading'
-  | 'speaking';
+  | 'speaking'
+  | 'listening'
+  | 'grammar'
+  | 'writing';
 
 /** Chiều hỏi của một thẻ ôn — mỗi chiều có lịch FSRS riêng. */
 export type CardDirection = 'recognize' | 'recall' | 'listen';
@@ -93,8 +96,13 @@ export interface Card {
 }
 
 export interface MultipleChoicePayload {
-  /** Hỏi gì: từ (cho nghĩa) hay phiên âm (cho chữ). Bỏ trống là hỏi nghĩa. */
-  ask?: 'term' | 'reading';
+  /**
+   * Hỏi gì: từ (cho nghĩa), phiên âm (cho chữ), nghĩa của câu nghe được, hay từ cho chỗ trống.
+   * Bỏ trống là hỏi nghĩa.
+   */
+  ask?: 'term' | 'reading' | 'listen' | 'blank';
+  /** Bài đọc mà câu hỏi dựa vào; chỉ có trong đề kiểm tra. */
+  passage?: string;
   prompt: string;
   promptReading?: string;
   options: string[];
@@ -108,6 +116,8 @@ export interface MatchingPayload {
 }
 
 export interface FillBlankPayload {
+  /** Tên điểm ngữ pháp, chỉ bài ngữ pháp mới có. */
+  title?: string;
   sentence: string;
   reading?: string;
   translationVi: string;
@@ -161,7 +171,9 @@ export type ExercisePayload =
   | ({ type: 'sentence_order' } & SentenceOrderPayload)
   | ({ type: 'dictation' } & DictationPayload)
   | ({ type: 'reading' } & ReadingPayload)
-  | ({ type: 'speaking' } & SpeakingPayload);
+  | ({ type: 'speaking' } & SpeakingPayload)
+  | ({ type: 'listening' } & MultipleChoicePayload)
+  | ({ type: 'grammar' } & FillBlankPayload);
 
 /** Một câu trong đề đánh giá: bài tập kèm phần thi mà server đã xếp. */
 export interface ExamQuestion extends Exercise {
@@ -180,7 +192,8 @@ export interface Exercise {
 export interface Mistake {
   id: number;
   language: Lang;
-  exerciseId: number;
+  /** null: lỗi gõ hoặc viết chữ, không gắn với bài tập nào. */
+  exerciseId: number | null;
   prompt: string;
   yourAnswer: string;
   correctAnswer: string;
@@ -274,6 +287,12 @@ export interface PathSummary {
   levelUp: string | null;
 }
 
+/** Số thẻ ôn được ở từng mục ôn chọn lọc (Modules/Review FocusReview::summary). */
+export interface FocusSummary {
+  hard: number;
+  topics: { name: string; cards: number }[];
+}
+
 export interface RoadmapStage {
   number: number;
   total: number;
@@ -306,13 +325,23 @@ export interface UserSettings {
 
 /* ---------- Thi thử theo cấu trúc HSK ---------- */
 
-export type MockSkill = 'listening' | 'reading' | 'writing';
+export type MockSkill = 'listening' | 'reading' | 'speaking' | 'writing';
 
 /** Lời thoại, âm thanh, tranh, bài đọc: đặt ở nhóm câu hoặc ở từng câu. */
+export interface ScriptLine {
+  who?: string;
+  text: string;
+  /** Số giây im lặng sau lời này. */
+  pause?: number;
+}
 export interface MockStimulus {
-  script?: { who?: string; text: string }[];
+  script?: ScriptLine[];
   audio?: string;
   image?: string;
+  /** Nhiều hình trong một nhóm: bài đọc đôi, đọc ba của TOEIC. */
+  images?: string[];
+  /** Ghi chú về nguồn của câu. */
+  note?: string;
   emoji?: string;
   passage?: string;
 }
@@ -344,13 +373,22 @@ export interface MockPart {
   key: string;
   skill: MockSkill;
   label: string;
-  kind: 'choice' | 'hanzi' | 'sentence' | 'essay';
+  kind: 'choice' | 'hanzi' | 'sentence' | 'essay' | 'speech';
   points: number | null;
   minChars: number | null;
+  /** Các trường dưới chỉ có ở đề TOEIC. Thời gian tính bằng giây. */
+  scale?: number;
+  criteria?: string[];
+  study?: number;
+  prep?: number;
+  respond?: number[];
+  limit?: number;
+  minWords?: number;
   groups: MockGroup[];
 }
 
 export interface MockContent {
+  exam?: 'toeic';
   audio?: string;
   parts: MockPart[];
 }
@@ -379,9 +417,10 @@ export interface MockAttempt {
   title: string;
   levelCode: string;
   isSample: boolean;
-  scores: Record<MockSkill, number>;
+  /** Chỉ có những kỹ năng nằm trong đề. */
+  scores: Partial<Record<MockSkill, number>>;
   total: number;
-  /** null: còn bài viết chưa tự chấm. */
+  /** null: còn bài viết chưa tự chấm, hoặc đề TOEIC (không có đỗ hay trượt). */
   passed: boolean | null;
   finishedAt: string;
   waiting: number[];

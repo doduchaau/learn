@@ -14,6 +14,7 @@ php artisan migrate --seed                          # tạo bảng + bộ mẫu 
 php artisan hoc:nhap-tu --tai                       # nhập từ vựng thật HSK 1–6, A1–C2
 php artisan hoc:sinh-bai-tap                        # sinh bài tập từ các từ và câu vừa nhập
 php artisan hoc:nhap-de                             # nhập bốn đề thi thử mẫu HSK 3–6
+php artisan hoc:nhap-toeic                          # tải và nhập đề TOEIC bốn kỹ năng của ETS (chỉ Windows)
 npm run hanzi                                       # chép dữ liệu nét chữ Hán vào public/hanzi
 
 php artisan serve    # http://localhost:8000
@@ -34,13 +35,13 @@ php artisan hoc:nguoi-dung            # lệnh sẽ hỏi email, tên, mật kh�
 php artisan hoc:nguoi-dung ten@vi.du --name="Tên" --password=...
 ```
 
-Seeder tạo sẵn hai tài khoản thử: `hocvien@example.test` (có sẵn dữ liệu học) và
-`nguoithan@example.test` (trống), mật khẩu `hocthu123`. Mỗi tài khoản có trình độ, lịch ôn,
+Seeder tạo sẵn hai tài khoản thử: `admin@gmail.com` (có sẵn dữ liệu học) và
+`user@gmail.com` (trống), mật khẩu `123456`. Chạy thật thì đổi mật khẩu cả hai. Mỗi tài khoản có trình độ, lịch ôn,
 sổ lỗi sai và cài đặt riêng. `Modules\Core\Services\Learner` là chỗ duy nhất trả về
 "người học hiện tại"; mọi route học đều qua middleware `auth`.
 
 Dev đang để SQLite cho khỏi phải bật dịch vụ. Chạy thật thì mở khối MySQL trong `.env`
-(kế hoạch chốt MySQL) rồi `php artisan migrate --seed`.
+(kế hoạch chốt MySQL) rồi `php artisan migrate --seed`. Đã thử trên MySQL 8.0: test, nhập đủ dữ liệu, sao lưu và phục hồi đều chạy.
 
 ## Nhập từ vựng
 
@@ -71,6 +72,9 @@ Danh sách HSK và **nghĩa tiếng Việt dịch nháp** nằm ở `Modules/Con
 Chạy lại lệnh bao nhiêu lần cũng được: id từ, lịch ôn, nghĩa tiếng Việt và ngày duyệt giữ nguyên.
 Vì vậy sửa file `.tsv` không đổi nghĩa của từ đã nhập — sửa ở màn hình duyệt nghĩa.
 
+Lệnh này cũng gán **chủ đề** (`chu-de-*.tsv`: Công việc, IT, Du lịch, Ăn uống) và nạp 48 điểm **ngữ pháp** tự soạn
+(`ngu-phap-*.json`, mỗi cấp 4 điểm, mỗi điểm 2 câu hỏi; phương án đứng đầu là đáp án đúng, lúc sinh bài mới xáo).
+
 Lệnh nhập cũng nạp 180 **câu ví dụ tự soạn** (`cau-zh.tsv`, `cau-en.tsv`) và khoảng 5.600 câu Tatoeba
 (`cau-tatoeba-*.tsv`, CC BY 2.0 FR; cột `ref` là số hiệu câu gốc). Phần lớn câu tiếng Trung có bản dịch Việt
 bắc cầu qua câu tiếng Anh. Trong file, `|` ngăn
@@ -78,15 +82,16 @@ các cụm, `[ ]` đánh dấu từ mà câu minh hoạ: `我|[喜欢]|吃|苹�
 
 ## Bài tập sinh ra thế nào
 
-`ExerciseBuilder` sinh khoảng 59.000 bài: mỗi từ có câu chọn nghĩa, câu chọn từ và (tiếng Trung) câu chọn
+`ExerciseBuilder` sinh khoảng 65.000 bài: mỗi từ có câu chọn nghĩa, câu chọn từ và (tiếng Trung) câu chọn
 pinyin; danh từ tiếng Trung có bài điền lượng từ; 24 bài đọc hiểu tự soạn (`bai-doc-*.json`); mỗi 5 từ một bài ghép cặp,
-mỗi câu ví dụ thành điền từ, sắp xếp, nghe chép và luyện nói. Hai từ chung nét nghĩa không bao giờ
+mỗi câu ví dụ thành điền từ, sắp xếp, nghe hiểu, nghe chép và luyện nói; mỗi điểm ngữ pháp có hai câu điền. Hai từ chung nét nghĩa không bao giờ
 nằm chung một đề. Sinh lại thì ghi đè đúng bài cũ (cột `key`), nên sổ lỗi sai không mất gì; sửa nghĩa
 ở màn hình duyệt thì bài tập của từ đó tự đổi theo.
 
 `ExerciseSet` chọn bài cho từng người: từ đang học trước, rồi bài trong tầm cấp. Trong ngày mở lại
-vẫn ra bộ đó, sang ngày thì đổi. Kiểm tra đầu vào chia đều 20 câu cho các cấp đã có nội dung, bài
-đánh giá lấy đúng cấp của đề; mỗi lượt một đề khác.
+vẫn ra bộ đó, sang ngày thì đổi. Kiểm tra đầu vào hỏi mỗi cấp ít nhất 5 câu, bài đánh giá lấy đúng cấp
+của đề; mỗi lượt một đề khác. Cả hai lấy câu qua `QuestionBank`, đo đủ từ vựng, nghe, đọc và ngữ pháp;
+cấp nào thiếu câu của một kỹ năng thì bù bằng từ vựng. Máy không có giọng đọc thì câu nghe hiện chữ.
 
 ## Lộ trình theo năng lực
 
@@ -95,7 +100,7 @@ vẫn ra bộ đó, sang ngày thì đổi. Kiểm tra đầu vào chia đều 2
   chủ đề hay độ thông dụng.
 - **Lên cấp**: `LevelPath::tryLevelUp()` chạy sau khi chấm thẻ, nộp bài đánh giá, dò từ và lưu cài đặt.
   Cần đủ hai ngưỡng trong Cài đặt: nhớ 80% từ của cấp (thẻ ở trạng thái `review`, hoặc đã dò là biết)
-  và đạt 70% **bài cuối cấp** (20 câu, `exam_templates.is_final`). Từ chưa kịp học ở cấp cũ vẫn được
+  và đạt 70% **bài cuối cấp** (20 câu: 8 từ vựng, 4 nghe, 4 đọc, 4 ngữ pháp; `exam_templates.is_final`). Từ chưa kịp học ở cấp cũ vẫn được
   dạy trước. Cấp sau chưa có từ vựng thì ở lại.
 - **Dò từ cấp dưới** (`GapCheck`): xếp cấp coi mọi từ cấp dưới là đã biết; trang `gap-check` hỏi lại
   mỗi lượt 20 từ, sai thì vào hàng từ mới. Kết quả nằm ở `word_checks`, mỗi từ hỏi một lần.
@@ -110,6 +115,15 @@ Nhập từ không tạo thẻ. `Modules\Review\Services\CardDeck` tạo dần c
 - Từ mới chỉ có chiều nhìn chữ đoán nghĩa. Nhớ được rồi thì hôm sau mở thêm hai chiều
   (nhìn nghĩa đoán chữ, nghe đoán từ), tính vào phần ôn chứ không chiếm chỗ từ mới.
 
+## Ôn chọn lọc
+
+Ở trang Hôm nay, chạy ngoài lịch hằng ngày (`Modules\Review\Services\FocusReview`):
+
+- **Từ khó**: thẻ đã quên từ 2 lần trở lên, mỗi lượt tối đa 30 thẻ.
+- **Theo chủ đề**: thẻ đã học thuộc chủ đề, kèm bài tập về từ cùng chủ đề trong tầm cấp.
+
+Chấm ở đây vẫn cập nhật lịch FSRS của thẻ.
+
 ## Phiên bản
 
 PHP 8.4 · Laravel 13 · Inertia 3 · React 19 · Vite 8 · Tailwind 4 · ts-fsrs 6 ·
@@ -123,8 +137,8 @@ mở PR cập nhật hằng tuần.
 | Core | Hôm nay, cài đặt, kiểm tra đầu vào, nguồn dữ liệu, đăng nhập | `today`, `roadmap`, `settings`, `placement`, `sources`, `/login` |
 | Content | Từ mới, tra từ, ngữ pháp, duyệt nghĩa tiếng Việt | `learn`, `vocabulary`, `grammar`, `curate` |
 | Practice | Bài tập, sổ lỗi sai | `practice`, `mistakes` |
-| Review | Phiên học trong ngày theo lịch FSRS, dò từ cấp dưới | `review`, `gap-check` |
-| Exam | Bài đánh giá theo cấp, thi thử HSK, báo cáo điểm | `exam`, `exam/{id}`, `exam/report/{id}`, `mock`, `mock/attempts/{id}` |
+| Review | Phiên học trong ngày theo lịch FSRS, ôn chọn lọc, dò từ cấp dưới | `review`, `review/focus`, `gap-check` |
+| Exam | Bài đánh giá theo cấp, thi thử HSK và TOEIC, báo cáo điểm | `exam`, `exam/{id}`, `exam/report/{id}`, `mock`, `mock/attempts/{id}` |
 | Stats | Tiến độ, chuỗi ngày học | `stats` |
 
 Mỗi module giữ trang React của mình ở `Modules/<Tên>/resources/js/pages`.
@@ -155,6 +169,7 @@ Chiều ngược lại có ba điểm ghi:
 | Duyệt nghĩa tiếng Việt, một từ / cả loạt | `PATCH /:lang/curate/{word}`, `POST /:lang/curate/approve` |
 | Chữa một câu trong sổ lỗi sai | `PATCH /:lang/mistakes/{mistake}` |
 | Làm sai một câu bài tập (câu đó vào sổ lỗi sai) | `POST /:lang/practice/{exercise}/wrong` |
+| Gõ sai hoặc viết sai nét một từ | `POST /:lang/practice/words/{word}/wrong` |
 | Nộp bài kiểm tra đầu vào / tự chọn cấp | `POST /:lang/placement`, `PATCH /:lang/placement/level` |
 | Nộp bài đánh giá | `POST /:lang/exam/{template}` |
 | Dò từ cấp dưới | `POST /:lang/gap-check` |
@@ -195,7 +210,7 @@ resources/
     lib/      language, fsrs (ts-fsrs), pinyin, dictation, pronunciation,
               recognition, speech, levels, pwa, i18n, types
     components/ ui/, layout/, learn/
-  js/tests/            112 test; fixtures.ts là dữ liệu mẫu cho test,
+  js/tests/            fixtures.ts là dữ liệu mẫu cho test,
                        props.ts dựng props y như controller trả về
                        (bí danh '~' trỏ gốc dự án để nạp trang của module)
   views/app.blade.php  vỏ HTML
@@ -208,7 +223,7 @@ tests/Feature/         test điều hướng và kiểm trang Inertia có file t
 ## Dạng bài tập
 
 Đã chạy được: flashcard (3 chiều hỏi), trắc nghiệm, ghép cặp, điền từ, sắp xếp câu,
-gõ đáp án (pinyin kiểu số `ni3hao3` → `nǐhǎo`), nghe và chép, đọc hiểu, luyện nói.
+gõ đáp án (pinyin kiểu số `ni3hao3` → `nǐhǎo`), viết chữ, nghe hiểu, ngữ pháp, nghe và chép, đọc hiểu, luyện nói.
 
 **Nghe và chép** đọc câu lên bằng giọng trình duyệt, không lộ chữ cho tới khi chấm; có nút
 nghe chậm. Chấm xong chỉ thẳng chỗ sai: tiếng Trung so từng chữ Hán, tiếng Anh so từng từ,
@@ -224,7 +239,9 @@ cần mạng, và chỉ chạy trên Chrome máy tính hoặc Android.
 
 **Thứ tự nét chữ Hán** nằm ở trang Từ vựng: bấm “Nét chữ” để xem từng chữ chạy nét, chạy vòng,
 hoặc tự viết thử. Dữ liệu nét lấy từ `public/hanzi` chứ không gọi CDN, nên offline vẫn xem được.
-Phần viết thử chưa chấm nét và chưa vào lịch ôn — chờ bạn chốt câu B4.
+
+**Viết chữ** (trang Bài tập, chỉ tiếng Trung) cho nghĩa và pinyin, người học viết từng chữ mà không thấy bóng chữ.
+Mỗi chữ sai quá 2 nét thì tính là sai và vào sổ lỗi sai. Phần này chưa tính vào lịch FSRS.
 
 ## Duyệt nghĩa tiếng Việt
 
@@ -246,8 +263,8 @@ Mặc định chỉ hiện từ chưa duyệt nên duyệt xong dòng tự rời
 ## Trình độ
 
 Không nhắm kỳ thi nào, nên không có đếm ngược ngày thi. Trình độ hiện tại do **bài kiểm tra
-đầu vào** đặt: 20 câu do server dựng và chấm (`Modules\Core\Services\Placement`), cấp kết
-luận là cấp cao nhất mà người học đúng từ 60% số câu trở lên, ghi vào `user_settings.level_ids`.
+đầu vào** đặt: mỗi cấp 5 câu (30 câu khi đủ sáu cấp) do server dựng và chấm (`Modules\Core\Services\Placement`), cấp kết
+luận là cấp cao nhất mà người học đúng từ 60% số câu trở lên khi đi lần lượt từ dưới lên, ghi vào `user_settings.level_ids`.
 Làm lại lúc nào cũng được, mỗi lượt một dòng trong `placement_attempts`; không đồng ý với cấp
 được xếp thì tự chọn cấp khác. Module Exam giữ lại dưới dạng **bài đánh giá** theo cấp, làm
 khi nào muốn: server dựng đề (`ExamPaper`), chấm, lưu `exam_attempts` rồi mở báo cáo lượt đó.
@@ -291,6 +308,74 @@ Mỗi phần (`L1`, `R2`, `W1`…) là một danh sách nhóm, mỗi nhóm có `
 Thêm `"sample": true` ở đầu file nếu đề chưa đủ số câu. Bốn đề mẫu ở
 `Modules/Exam/database/data/de-mau-hsk*.json` có đủ mọi dạng để xem cách viết.
 
+## Thi thử TOEIC
+
+```bash
+php artisan hoc:nhap-toeic                          # tải tài liệu của ETS (3,4 MB) rồi nhập hai đề
+php artisan hoc:nhap-toeic --am-thanh=D:/nghe.mp3   # kèm băng nghe thật
+php artisan hoc:nhap-de --mau=TOEIC-LR              # khung 200 câu để tự gõ đề từ sách bạn có
+```
+
+`/en/mock` có hai bài thi như ngoài đời: Nghe – Đọc (200 câu, 120 phút) và Nói – Viết (11 + 8 câu, khoảng 80 phút).
+Cấu trúc và thời gian nằm ở `ToeicBlueprint`, cách tính điểm ở `ToeicScorer`, thang chấm ở `ToeicRubric`.
+
+- **Nguồn.** Đề Nghe – Đọc là "A Complete Practice Test developed by ETS" (2017), có đáp án và lời thoại. Đề Nói – Viết là
+  "Sample Tests" của ETS (2025); tài liệu này chỉ có một ví dụ mỗi dạng, nên 7 câu dùng ngữ liệu ETS với yêu cầu do web đặt,
+  từng câu có ghi chú. Đề thuộc ETS, chỉ để tự ôn: file nằm trong `storage/app/private`, không đưa vào git.
+- **Điểm là ước lượng.** ETS có bảng quy đổi riêng cho từng đề và không công bố. Nghe, Đọc (5–495) dùng bảng tham khảo phổ biến,
+  biên ±25. Nói, Viết (0–200) lấy điểm tự chấm quy theo tỷ lệ.
+- **Băng nghe.** Không có mp3 thì trình duyệt đọc lời thoại, nghỉ đúng số giây trong đề. Băng thật tải tay ở trang của
+  Hellenic American University (link ở trang Nguồn dữ liệu).
+- **Ghi âm** cần micro và trang mở bằng `localhost` hoặc https. Bản ghi nằm ở `storage/app/private/ghi-am`; `hoc:sao-luu` không sao lưu chúng.
+- Lệnh nhập cần Windows 10 trở lên (cắt hình bằng bộ đọc PDF của Windows) và Git for Windows (có `pdftotext`).
+
+## Sao lưu
+
+`php artisan hoc:sao-luu` ghi cả cơ sở dữ liệu ra một file nén (SQLite hoặc MySQL), giữ 14 bản gần nhất.
+Lịch đặt 02:00 mỗi đêm trong `routes/console.php`, nhưng chỉ chạy khi có tiến trình lịch của Laravel. Bản Docker
+có sẵn; chạy trực tiếp trên Windows thì tạo một tác vụ (máy phải bật lúc 02:00):
+
+```powershell
+schtasks /Create /TN "Hoc sao luu" /SC DAILY /ST 02:00 /TR "'<đường dẫn php.exe>' 'D:\HauDD\learn\artisan' hoc:sao-luu"
+```
+
+| Biến trong `.env` | Ý nghĩa |
+| --- | --- |
+| `BACKUP_PATH` | nơi ghi, mặc định `storage/app/private/sao-luu` |
+| `BACKUP_COPY_PATH` | chép thêm một bản sang ổ khác, thư mục đồng bộ hoặc máy khác |
+| `BACKUP_KEEP` | số bản giữ lại, mặc định 14 |
+| `MYSQLDUMP_PATH` | đường dẫn `mysqldump` nếu không có trong PATH |
+
+Phục hồi SQLite: tắt web, giải nén rồi thay `database/database.sqlite`. Phục hồi MySQL:
+`gunzip -c hoc-….sql.gz | mysql -u … -p hoc_trung_anh`.
+
+## Triển khai bằng Docker
+
+`compose.yaml` gồm web (FrankenPHP), tiến trình lịch (sao lưu hằng đêm) và MySQL 8.4, dùng được cho cả máy ở nhà
+lẫn VPS. **Chưa chạy thử**: máy phát triển không có Docker.
+
+Tạo `.env.production` (đã nằm trong `.gitignore`):
+
+```bash
+APP_KEY=base64:...                 # php artisan key:generate --show
+DB_PASSWORD=...                    # tự đặt
+APP_URL=http://localhost:8080      # qua tunnel thì ghi địa chỉ https://
+BACKUP_DIR=./sao-luu               # nên trỏ sang ổ khác hoặc thư mục đồng bộ
+```
+
+```bash
+docker compose --env-file .env.production up -d --build
+
+# Lần đầu, sau khi web đã lên
+docker compose --env-file .env.production exec app sh -c "php artisan db:seed --force \
+  && php artisan hoc:nhap-tu --tai && php artisan hoc:sinh-bai-tap && php artisan hoc:nhap-de && php artisan hanzi:strokes"
+docker compose --env-file .env.production exec app php artisan hoc:nguoi-dung admin@gmail.com   # đổi mật khẩu
+docker compose --env-file .env.production exec app php artisan hoc:nguoi-dung user@gmail.com
+```
+
+`db:seed` chỉ chạy một lần. Cổng 8080 chỉ mở cho chính máy đó; vào từ ngoài qua VPN hoặc tunnel. Cài PWA trên điện thoại
+cần địa chỉ `https://`. Khi `APP_URL` là `http://` thì web không ép HTTPS.
+
 ## PWA
 
 - `public/manifest.webmanifest`: cài ra màn hình chính, chạy standalone, có lối tắt thẳng
@@ -311,11 +396,10 @@ chỉ subset chữ Hán giản thể). Không gọi Google Fonts, nên mở offl
 
 ## Còn lại
 
-- **Duyệt nghĩa**: gần 2.800 từ còn là bản dịch nháp. Nên duyệt 100 từ đầu ở `/:lang/curate`.
-- **Bài đầu vào và bài cuối cấp** mới đo từ vựng, chưa đo nghe, đọc hay ngữ pháp.
-- **Bài đọc hiểu** mới có một bài mỗi ngôn ngữ.
-- **Xếp cấp** cao nhất mới tới HSK 2 và A2, vì các cấp trên chưa có từ vựng.
+- **Duyệt nghĩa**: gần như toàn bộ 13.800 từ còn là bản nháp. Nên duyệt 100 từ đầu ở `/:lang/curate`.
+- **Bài đọc hiểu** có 2 bài mỗi cấp, nên làm lại bài cuối cấp nhiều lần sẽ gặp lại bài đọc cũ.
+- **Ngữ pháp** mới có 4 điểm mỗi cấp, do AI soạn; nên đọc lại khi học tới.
 - **Quên mật khẩu** không có luồng email — hai người dùng thì đặt lại bằng lệnh là đủ.
-- **Luyện nói và gõ đáp án** chưa gắn vào sổ lỗi sai (nhận dạng giọng nói còn phập phù nên
-  cố ý không tính điểm).
+- **Luyện nói** cố ý không tính điểm và không vào sổ lỗi sai, vì nhận dạng giọng nói còn phập phù.
+- **Docker** chưa chạy thử trên máy thật.
 - Dev vẫn chạy SQLite; chuyển MySQL khi bật Laragon.

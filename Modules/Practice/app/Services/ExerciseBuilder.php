@@ -8,6 +8,7 @@ use Modules\Content\Models\Exercise;
 use Modules\Content\Models\Level;
 use Modules\Content\Models\Sentence;
 use Modules\Content\Models\Word;
+use Modules\Content\Services\Import\GrammarImporter;
 
 /**
  * Sinh bài tập từ bảng `words` và `sentences`.
@@ -68,11 +69,14 @@ class ExerciseBuilder
     {
         $rows = $this->words->flatMap(fn (Word $word) => $this->fromWord($word))->values()
             ->concat($this->allMatching())
-            ->concat($this->readings());
+            ->concat($this->readings())
+            ->concat($this->grammar());
 
-        foreach (Sentence::language($this->language)->whereNotNull('chunks')->orderBy('id')->get() as $sentence) {
+        $sentences = Sentence::language($this->language)->whereNotNull('chunks')->orderBy('id')->get();
+        foreach ($sentences as $sentence) {
             $rows = $rows->concat($this->fromSentence($sentence));
         }
+        $rows = $rows->concat($this->listening($sentences));
 
         $this->save($rows);
 
@@ -265,6 +269,98 @@ class ExerciseBuilder
             'word_id' => null,
             'payload' => array_diff_key($item, ['slug' => 1, 'level' => 1]),
         ]);
+    }
+
+    /** Chọn từ đúng ngữ pháp cho chỗ trống. */
+    private function grammar(): Collection
+    {
+        $levels = Level::where('language', $this->language)->pluck('id', 'code');
+
+        return collect(GrammarImporter::read($this->language))->flatMap(fn (array $point) => array_map(
+            function (array $question, int $i) use ($point, $levels) {
+                $key = "gram:{$this->language}:{$point['slug']}:{$i}";
+                [$options, $answer] = self::placeAnswer($question['options'][0], array_slice($question['options'], 1), $key);
+
+                return [
+                    'key' => $key,
+                    'type' => 'grammar',
+                    'level_id' => $levels[$point['level']],
+                    'word_id' => null,
+                    'payload' => [
+                        'title' => $point['title'],
+                        'sentence' => $question['sentence'],
+                        'translationVi' => $question['translationVi'],
+                        'options' => $options,
+                        'blankIndex' => mb_strpos($question['sentence'], '___'),
+                        'answerIndex' => $answer,
+                    ],
+                ];
+            },
+            $point['questions'],
+            array_keys($point['questions']),
+        ))->values();
+    }
+
+    /**
+     * Nghe một câu rồi chọn bản dịch đúng. Phương án sai là bản dịch của câu khác cùng cấp,
+     * dài xấp xỉ và ít trùng tiếng với đáp án, để chỉ có một câu khớp với lời nghe được.
+     *
+     * @param  Collection<int, Sentence>  $sentences
+     */
+    private function listening(Collection $sentences): Collection
+    {
+        $rows = collect();
+
+        foreach ($sentences->groupBy('level_id') as $levelId => $group) {
+            $pool = $group->values()->all();
+            $syllables = array_map(fn (Sentence $s) => self::syllablesOf($s->translation_vi), $pool);
+            $size = count($pool);
+
+            foreach ($pool as $index => $sentence) {
+                $start = crc32("{$sentence->text}:hear") % $size;
+                $picked = [];
+                for ($i = 0; $i < $size && count($picked) < self::OPTIONS - 1; $i++) {
+                    $other = ($start + $i) % $size;
+                    $ratio = count($syllables[$other]) / max(1, count($syllables[$index]));
+                    if ($ratio < 0.6 || $ratio > 1.7) {
+                        continue;
+                    }
+                    foreach ([$index, ...$picked] as $used) {
+                        $shared = count(array_intersect_key($syllables[$other], $syllables[$used]));
+                        if ($shared * 2 > min(count($syllables[$other]), count($syllables[$used]))) {
+                            continue 2;
+                        }
+                    }
+                    $picked[] = $other;
+                }
+                if (count($picked) < self::OPTIONS - 1) {
+                    continue;
+                }
+
+                $wrong = array_map(fn (int $i) => $pool[$i]->translation_vi, $picked);
+                [$options, $answer] = self::placeAnswer($sentence->translation_vi, $wrong, "{$sentence->text}:hear");
+                $rows->push([
+                    'key' => "hear:{$sentence->id}",
+                    'type' => 'listening',
+                    'level_id' => $levelId,
+                    'word_id' => $sentence->word_id,
+                    'payload' => array_filter([
+                        'ask' => 'listen',
+                        'prompt' => $sentence->text,
+                        'promptReading' => $sentence->reading,
+                        'options' => $options,
+                    ]) + ['answerIndex' => $answer],
+                ]);
+            }
+        }
+
+        return $rows;
+    }
+
+    /** @return array<string, true> các tiếng trong một câu tiếng Việt, mỗi tiếng một lần */
+    private static function syllablesOf(string $text): array
+    {
+        return array_fill_keys(preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower($text), flags: PREG_SPLIT_NO_EMPTY), true);
     }
 
     private function allMatching(): Collection

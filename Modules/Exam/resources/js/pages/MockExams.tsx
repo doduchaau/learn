@@ -12,7 +12,15 @@ import { LinkButton } from '@/components/ui/LinkButton';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { TabPills } from '@/components/ui/Tabs';
 
-const levelName = (code: string) => code.replace('HSK', 'HSK ');
+const TOEIC_NAME: Record<string, string> = { 'TOEIC-LR': 'TOEIC Nghe – Đọc', 'TOEIC-SW': 'TOEIC Nói – Viết' };
+const levelName = (code: string) => TOEIC_NAME[code] ?? code.replace('HSK', 'HSK ');
+
+/** Bài Nghe – Đọc có tổng điểm; Nói và Viết thì ETS báo riêng từng phần. */
+function scoreText(attempt: MockAttempt): string {
+  if (attempt.levelCode === 'TOEIC-LR') return `${attempt.total}/990`;
+  if (attempt.levelCode === 'TOEIC-SW') return `Nói ${attempt.scores.speaking ?? 0} · Viết ${attempt.scores.writing ?? 0}`;
+  return `${attempt.total}/300`;
+}
 
 /** Chọn đề thi thử theo cấp, kèm cấu trúc đề của cấp đó. */
 export default function MockExams({
@@ -40,7 +48,7 @@ export default function MockExams({
     return (
       <>
         <PageHeader title={vi.nav.mock} />
-        <Panel><EmptyState title="Chưa có thi thử cho tiếng Anh" description="Phần này hiện chỉ có đề HSK tiếng Trung." /></Panel>
+        <Panel><EmptyState title="Chưa có thi thử" description="Ngôn ngữ này chưa có cấu trúc đề nào." /></Panel>
       </>
     );
   }
@@ -55,11 +63,13 @@ export default function MockExams({
     <>
       <PageHeader
         title={vi.nav.mock}
-        description={`Làm trọn đề theo cấu trúc HSK 3.0, tính giờ như thi thật. Đạt khi được từ ${pass.total}/300 điểm và mỗi kỹ năng từ ${pass.skill} điểm.`}
+        description={lang === 'en'
+          ? 'Đề TOEIC đủ bốn kỹ năng từ tài liệu miễn phí của ETS, tính giờ như thi thật. Nghe – Đọc thang 10–990, Nói và Viết mỗi phần thang 0–200.'
+          : `Làm trọn đề theo cấu trúc HSK 3.0, tính giờ như thi thật. Đạt khi được từ ${pass.total}/300 điểm và mỗi kỹ năng từ ${pass.skill} điểm.`}
       />
 
       <TabPills
-        label="Cấp HSK"
+        label={lang === 'en' ? 'Bài thi TOEIC' : 'Cấp HSK'}
         items={structures.map((s) => ({ key: s.level, label: levelName(s.level) }))}
         value={level}
         onChange={setLevel}
@@ -70,7 +80,7 @@ export default function MockExams({
         <Panel>
           <PanelHeader title={`Đề ${levelName(level)}`} />
           {ofLevel.length === 0 ? (
-            <EmptyState title="Chưa có đề" description="Cấp này chưa nhập đề nào." />
+            <EmptyState title="Chưa có đề" description={lang === 'en' ? 'Chạy php artisan hoc:nhap-toeic để tải và nhập đề của ETS.' : 'Cấp này chưa nhập đề nào.'} />
           ) : (
             <ul className="divide-line divide-y">
               {ofLevel.map((exam) => (
@@ -129,10 +139,9 @@ export default function MockExams({
                   <p className="truncate font-medium text-ink">{a.title}</p>
                   <p className="text-xs text-soft">{shortDate(a.finishedAt)}</p>
                 </div>
-                <span className="text-sm font-semibold text-ink tabular-nums">{a.total}/300</span>
-                <Badge tone={a.passed === null ? 'warn' : a.passed ? 'good' : 'bad'}>
-                  {a.passed === null ? 'Chờ chấm bài viết' : a.passed ? vi.exam.passed : vi.exam.failed}
-                </Badge>
+                <span className="text-sm font-semibold text-ink tabular-nums">{scoreText(a)}</span>
+                {a.waiting.length > 0 && <Badge tone="warn">{a.levelCode === 'TOEIC-SW' ? 'Chờ tự chấm' : 'Chờ chấm bài viết'}</Badge>}
+                {a.passed !== null && <Badge tone={a.passed ? 'good' : 'bad'}>{a.passed ? vi.exam.passed : vi.exam.failed}</Badge>}
                 <LinkButton to={href(`mock/attempts/${a.id}/report`)} variant="secondary" size="sm">Xem kết quả</LinkButton>
               </li>
             ))}

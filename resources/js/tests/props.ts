@@ -14,7 +14,10 @@ export const pathSummary: PathSummary = {
   gapRemaining: 0, levelUp: null,
 };
 
-export const todayProps = (lang: Lang) => ({ progress, levels: getLevels(lang), path: pathSummary });
+export const todayProps = (lang: Lang) => ({
+  progress, levels: getLevels(lang), path: pathSummary,
+  focus: { hard: 3, topics: [{ name: 'Du lịch', cards: 5 }, { name: 'IT', cards: 0 }] },
+});
 
 export const roadmapProps = (over: Partial<Roadmap> = {}) => ({
   roadmap: {

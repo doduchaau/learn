@@ -8,6 +8,7 @@ use Modules\Content\Models\Exercise;
 use Modules\Content\Models\Level;
 use Modules\Core\Models\PlacementAttempt;
 use Modules\Core\Models\UserSetting;
+use Modules\Practice\Services\QuestionBank;
 
 /**
  * Bài kiểm tra đầu vào.
@@ -24,6 +25,11 @@ class Placement
 
     /** Phải đúng bao nhiêu phần câu của một cấp mới coi là qua cấp đó. */
     private const PASS_RATIO = 0.6;
+
+    /**
+     * Mỗi năm câu của một cấp có ngần này câu cho từng kỹ năng, phần còn lại hỏi từ vựng.
+     */
+    private const PER_FIVE = ['listening' => 1, 'reading' => 1, 'grammar' => 1];
 
     /**
      * Bộ câu hỏi cho lượt sắp làm của người học hiện tại.
@@ -46,11 +52,22 @@ class Placement
 
         // Chia đều cho các cấp, đi từ dễ tới khó.
         $pool = $levelIds->flatMap(
-            fn (int $id) => (clone $bank)->where('level_id', $id)->shuffled($seed)->limit($perLevel)->get(),
+            fn (int $id) => self::levelQuestions(new QuestionBank($language, $id, $seed), $perLevel),
         );
 
         // Ít câu hơn số cần thì lặp lại cho đủ, như giao diện vẫn làm.
         return collect(range(0, $count - 1))->map(fn (int $i) => $pool[$i % $pool->count()]);
+    }
+
+    /** Từ vựng trước, rồi nghe, đọc, ngữ pháp. Cấp thiếu câu của kỹ năng nào thì bù bằng từ vựng. */
+    private static function levelQuestions(QuestionBank $bank, int $count): Collection
+    {
+        $skills = collect(self::PER_FIVE)->map(
+            // Đáp án gửi về theo id bài, nên mỗi bài đọc chỉ hỏi một câu.
+            fn (int $share, string $skill) => $bank->take($skill, intdiv($count * $share, 5))->unique('id'),
+        )->flatten(1);
+
+        return $bank->take('vocabulary', $count - $skills->count())->concat($skills);
     }
 
     /**

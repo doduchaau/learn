@@ -14,3 +14,12 @@ export function reportWrong(lang: Lang, exerciseId: number, yourAnswer?: string)
     silentVisit,
   );
 }
+
+/** Gõ sai hoặc viết sai một từ: hai dạng này dựng thẳng từ từ vựng nên báo theo id từ. */
+export function reportWrongWord(lang: Lang, wordId: number, kind: 'typing' | 'writing', yourAnswer?: string): void {
+  router.post(
+    `/${lang}/practice/words/${wordId}/wrong`,
+    { kind, yourAnswer: yourAnswer ?? null },
+    silentVisit,
+  );
+}

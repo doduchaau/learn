@@ -4,6 +4,7 @@ namespace Modules\Exam\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Modules\Exam\Services\Blueprints;
 
 class MockExam extends Model
 {
@@ -32,7 +33,9 @@ class MockExam extends Model
             'isSample' => $this->is_sample,
             'durationMin' => $this->duration_min,
             'questionCount' => $this->question_count,
-            'mediaBase' => "/de-thi/{$this->slug}/",
+            'mediaBase' => Blueprints::isToeic($this->level_code)
+                ? "/{$this->language}/mock/media/{$this->slug}/"
+                : "/de-thi/{$this->slug}/",
         ];
     }
 }

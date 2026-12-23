@@ -67,7 +67,9 @@ class RoadmapTest extends TestCase
     {
         $exam = ExamTemplate::where('level_code', $level->code)->where('is_final', true)->firstOrFail();
         $questions = ExamPaper::questions($exam);
-        $this->assertCount(20, $questions->pluck('exercise.id')->unique());
+        // Một bài đọc có thể hỏi hai câu, nhưng không câu nào lặp lại.
+        $this->assertCount(20, $questions->unique(fn (array $q) => $q['exercise']->id.$q['exercise']->payload['prompt']));
+        $this->assertSame(['vocabulary' => 8, 'listening' => 4, 'reading' => 4, 'grammar' => 4], $questions->countBy('sectionKey')->all());
 
         $answers = $questions->map(fn (array $q, int $i) => $i < $correct ? $q['exercise']->payload['answerIndex'] : null);
         $this->post("/zh/exam/{$exam->id}", ['answers' => $answers->all()])->assertRedirect();

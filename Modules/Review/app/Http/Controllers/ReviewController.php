@@ -6,6 +6,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 use Modules\Content\Models\Exercise;
@@ -16,6 +18,7 @@ use Modules\Practice\Services\ExerciseSet;
 use Modules\Review\Models\Card;
 use Modules\Review\Models\ReviewLog;
 use Modules\Review\Services\CardDeck;
+use Modules\Review\Services\FocusReview;
 use Modules\Review\Services\LevelPath;
 
 /** Phiên học trong ngày: ôn thẻ → từ mới → bài tập → chữa lỗi sai. */
@@ -33,19 +36,44 @@ class ReviewController extends Controller
 
         $new = (new CardDeck($settings, $lang))->newCards();
 
+        // Dựng sau newCards() ở trên, nên bài tập có cả những từ mới của hôm nay.
+        return $this->session('Ôn tập', $due, $new, (new ExerciseSet($settings, $lang))->forSession(),
+            Mistake::forUser($userId, $lang)->stillOpen()->get());
+    }
+
+    /** Ôn chọn lọc: `?topic=` là theo chủ đề, bỏ trống là từ khó. */
+    public function focus(Request $request, string $lang): Response
+    {
+        $topic = $request->validate(['topic' => ['nullable', Rule::in(FocusReview::TOPICS)]])['topic'] ?? null;
+        $settings = Learner::settings();
+        $focus = new FocusReview($settings, $lang);
+
+        return $topic === null
+            ? $this->session('Ôn từ khó', $focus->hardCards(), focus: 'Từ khó')
+            : $this->session("Ôn chủ đề {$topic}", $focus->topicCards($topic),
+                exercises: (new ExerciseSet($settings, $lang))->forTopic($topic), focus: $topic);
+    }
+
+    /** @param  string|null  $focus  tên mục đang ôn chọn lọc, null là phiên học hằng ngày */
+    private function session(
+        string $title,
+        Collection $due,
+        Collection $new = new Collection,
+        Collection $exercises = new Collection,
+        Collection $mistakes = new Collection,
+        ?string $focus = null,
+    ): Response {
         // Thẻ chỉ mang word_id; gửi kèm từ để phía React khỏi phải gọi thêm.
         $words = Word::whereIn('id', $due->pluck('word_id')->merge($new->pluck('word_id'))->unique())->get();
 
         return Inertia::render('Review/Review', [
-            'title' => 'Ôn tập',
+            'title' => $title,
+            'focus' => $focus,
             'dueCards' => $due->map(fn (Card $c) => $c->toPayload())->values(),
             'newCards' => $new->map(fn (Card $c) => $c->toPayload())->values(),
             'words' => $words->map(fn (Word $w) => $w->toPayload())->values(),
-            // Dựng sau newCards() ở trên, nên bài tập có cả những từ mới của hôm nay.
-            'exercises' => (new ExerciseSet($settings, $lang))->forSession()
-                ->map(fn (Exercise $e) => $e->toPayload())->values(),
-            'mistakes' => Mistake::forUser($userId, $lang)->stillOpen()->get()
-                ->map(fn (Mistake $m) => $m->toPayload())->values(),
+            'exercises' => $exercises->map(fn (Exercise $e) => $e->toPayload())->values(),
+            'mistakes' => $mistakes->map(fn (Mistake $m) => $m->toPayload())->values(),
         ]);
     }
 

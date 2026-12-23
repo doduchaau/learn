@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Mistake extends Model
 {
     protected $fillable = [
-        'user_id', 'language', 'exercise_id', 'prompt',
+        'user_id', 'language', 'exercise_id', 'word_id', 'kind', 'prompt',
         'your_answer', 'correct_answer', 'correct_streak', 'last_wrong_at',
     ];
 

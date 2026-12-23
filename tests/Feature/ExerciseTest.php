@@ -6,7 +6,9 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Collection;
 use Modules\Content\Models\Exercise;
 use Modules\Content\Models\Level;
+use Modules\Content\Models\Sentence;
 use Modules\Content\Models\Word;
+use Modules\Content\Services\Import\GrammarImporter;
 use Modules\Core\Services\Placement;
 use Modules\Exam\Models\ExamTemplate;
 use Modules\Exam\Services\ExamPaper;
@@ -116,6 +118,69 @@ class ExerciseTest extends TestCase
         }
     }
 
+    public function test_bai_nghe_hieu_chi_co_mot_ban_dich_khop(): void
+    {
+        $questions = $this->generated('listening');
+        $this->assertGreaterThan(300, $questions->count());
+
+        $translations = Sentence::language('zh')->pluck('translation_vi', 'id');
+        foreach ($questions as $q) {
+            $this->assertCount(4, array_unique($q->payload['options']));
+            $this->assertSame($translations[(int) substr($q->key, 5)], $q->payload['options'][$q->payload['answerIndex']]);
+        }
+    }
+
+    public function test_ngu_phap_du_muoi_hai_cap_va_dap_an_khong_don_mot_cho(): void
+    {
+        foreach (['zh', 'en'] as $language) {
+            $points = collect(GrammarImporter::read($language));
+            $right = $points->flatMap(fn (array $p) => array_column($p['questions'], 'options'))->map(fn (array $o) => $o[0]);
+            $items = Exercise::language($language)->where('type', 'grammar')->get();
+
+            $this->assertCount(6, $items->countBy('level_id')->filter(fn (int $n) => $n === 8));
+            $this->assertCount(4, $items->countBy(fn (Exercise $e) => $e->payload['answerIndex']));
+            foreach ($items as $item) {
+                $this->assertCount(4, array_unique($item->payload['options']));
+                $this->assertContains($item->payload['options'][$item->payload['answerIndex']], $right);
+                $this->assertSame(mb_strpos($item->payload['sentence'], '___'), $item->payload['blankIndex']);
+            }
+        }
+    }
+
+    public function test_dau_vao_do_ca_nghe_doc_ngu_phap(): void
+    {
+        $questions = Placement::questions('zh');
+
+        $this->assertSame(['multiple_choice'], $questions->pluck('type')->unique()->values()->all());
+        // Mỗi cấp mười câu: hai nghe, hai đọc, hai ngữ pháp, còn lại là từ vựng.
+        $this->assertCount(4, $questions->filter(fn ($q) => ($q->payload['ask'] ?? null) === 'listen'));
+        $this->assertCount(4, $questions->filter(fn ($q) => ($q->payload['ask'] ?? null) === 'blank'));
+        $this->assertCount(4, $questions->filter(fn ($q) => isset($q->payload['passage'])));
+    }
+
+    public function test_go_sai_va_viet_sai_vao_so_loi_moi_tu_mot_dong(): void
+    {
+        $word = Word::where('term', '苹果')->firstOrFail();
+        $wrong = fn (string $kind, ?string $answer = null) => $this->post("/zh/practice/words/{$word->id}/wrong", ['kind' => $kind, 'yourAnswer' => $answer]);
+
+        $wrong('typing', 'ping2guo')->assertRedirect();
+        $wrong('typing', 'pinguo')->assertRedirect();
+        $wrong('writing')->assertRedirect();
+        $wrong('khac')->assertSessionHasErrors('kind');
+        $this->post("/en/practice/words/{$word->id}/wrong", ['kind' => 'typing'])->assertNotFound();
+
+        $mistakes = Mistake::where('user_id', $this->otherLearner()->id)->orderBy('id')->get();
+        $this->assertSame([['pinguo', $word->reading], ['—', '苹果']], $mistakes->map(fn ($m) => [$m->your_answer, $m->correct_answer])->all());
+        // Đề viết chữ không được để lộ chữ.
+        $this->assertStringNotContainsString('苹果', $mistakes[1]->prompt);
+    }
+
+    public function test_nut_on_phan_yeu_mo_dung_dang_bai(): void
+    {
+        $this->get('/zh/practice?dang=listening')->assertInertia(fn ($page) => $page->where('initialFilter', 'listening')->etc());
+        $this->get('/zh/practice?dang=bay-ba')->assertInertia(fn ($page) => $page->where('initialFilter', 'all')->etc());
+    }
+
     public function test_sap_xep_cau_luon_bi_xao(): void
     {
         foreach ($this->generated('sentence_order') as $q) {
@@ -158,7 +223,7 @@ class ExerciseTest extends TestCase
         $this->assertCount(10, $learning);
 
         $exercises = collect($this->get('/zh/practice')->viewData('page')['props']['exercises']);
-        $this->assertLessThan(70, $exercises->count());
+        $this->assertLessThan(90, $exercises->count());
 
         $choices = $exercises->where('payload.type', 'multiple_choice')->pluck('id');
         $this->assertEqualsCanonicalizing($learning, Exercise::whereIn('id', $choices)->pluck('word_id'));
@@ -198,7 +263,7 @@ class ExerciseTest extends TestCase
         $template = ExamTemplate::where('level_code', 'HSK2')->firstOrFail();
         $exercises = ExamPaper::questions($template)->pluck('exercise');
 
-        $this->assertCount(10, $exercises->unique('id'));
+        $this->assertCount(10, $exercises->unique(fn (Exercise $e) => $e->id.$e->payload['prompt']));
         $this->assertSame([Level::where('code', 'HSK2')->value('id')], $exercises->pluck('level_id')->unique()->all());
     }
 

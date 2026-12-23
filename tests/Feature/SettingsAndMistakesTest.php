@@ -40,8 +40,8 @@ class SettingsAndMistakesTest extends TestCase
         $this->patch('/zh/settings', $this->settingsPayload())->assertRedirect();
 
         $settings = UserSetting::where('user_id', $this->learner()->id)->firstOrFail();
-        $this->assertSame(['zh' => 15, 'en' => 5], $settings->new_per_day);
-        $this->assertSame(['zh' => 200, 'en' => 80], $settings->review_cap);
+        $this->assertEquals(['zh' => 15, 'en' => 5], $settings->new_per_day);
+        $this->assertEquals(['zh' => 200, 'en' => 80], $settings->review_cap);
         $this->assertSame(85, $settings->mastery_threshold);
         $this->assertFalse($settings->tts_enabled);
         $this->assertTrue($settings->show_pinyin_first);

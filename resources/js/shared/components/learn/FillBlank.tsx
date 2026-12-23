@@ -17,7 +17,7 @@ export function FillBlank({ payload, onDone }: { payload: FillBlankPayload; onDo
 
   return (
     <Panel className="p-5 sm:p-6">
-      <p className="text-[11px] font-semibold tracking-wider text-soft uppercase">Điền từ vào câu</p>
+      <p className="text-[11px] font-semibold tracking-wider text-soft uppercase">{payload.title ? 'Ngữ pháp' : 'Điền từ vào câu'}</p>
 
       <p className={cn('mt-5 text-center text-2xl leading-relaxed font-medium text-ink sm:text-[26px]', termFontClass)}>
         {filled.split('___').map((part, i, arr) => (
@@ -65,6 +65,7 @@ export function FillBlank({ payload, onDone }: { payload: FillBlankPayload; onDo
         <div className="mt-4 space-y-3">
           <Feedback correct={correct}>
             {!correct && <p>Đáp án: <strong>{payload.options[payload.answerIndex]}</strong></p>}
+            {payload.title && <p className="mt-1">{payload.title}</p>}
           </Feedback>
           <Button block size="lg" onClick={() => onDone(correct)}>{vi.common.next}</Button>
         </div>
