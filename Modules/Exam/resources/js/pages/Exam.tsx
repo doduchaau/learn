@@ -1,7 +1,7 @@
 import { useLanguage } from '@/lib/language';
 import { vi } from '@/lib/i18n';
 import { shortDate, percent } from '@/lib/format';
-import type { ExamAttempt, ExamTemplate } from '@/lib/types';
+import type { ExamAttempt, ExamTemplate, QuizAttempt, QuizPart } from '@/lib/types';
 import { PageHeader } from '@/components/PageHeader';
 import { Panel, PanelHeader } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
@@ -9,15 +9,19 @@ import { LinkButton } from '@/components/ui/LinkButton';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { IconClipboardCheck } from '@/components/ui/Icons';
 import { cn } from '@/lib/cn';
+import { ToeicQuizPanel } from '@/components/learn/ToeicQuizPanel';
 
 const SECTION_BAR_SHADES = ['bg-accent', 'bg-accent/70', 'bg-accent/45', 'bg-accent/25'];
 
 export default function Exam({
   templates,
   attempts,
+  quiz,
 }: {
   templates: ExamTemplate[];
   attempts: ExamAttempt[];
+  /** Chỉ có ở tiếng Anh. */
+  quiz?: { parts: QuizPart[]; sizes: number[]; attempts: QuizAttempt[] } | null;
 }) {
   const { href } = useLanguage();
 
@@ -27,6 +31,8 @@ export default function Exam({
         title={vi.nav.exam}
         description="Bài đánh giá theo cấp, làm khi nào muốn. Có đồng hồ để tập trung, không xem đáp án giữa chừng; làm xong mới biết điểm."
       />
+
+      {quiz && quiz.parts.length > 0 && <ToeicQuizPanel {...quiz} />}
 
       <div className="grid gap-4 sm:grid-cols-2">
         {templates.map((t) => {

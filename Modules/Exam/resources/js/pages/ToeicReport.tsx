@@ -3,7 +3,7 @@ import { router } from '@inertiajs/react';
 import { useLanguage } from '@/lib/language';
 import { shortDate } from '@/lib/format';
 import { cn } from '@/lib/cn';
-import type { MockAnswers, MockAttempt, MockContent, MockExam, MockGroup, MockItem, MockPart, MockSkill, MockStimulus } from '@/lib/types';
+import type { MockAnswers, MockAttempt, MockContent, MockExam, MockGroup, MockItem, MockPart, MockSkill, ToeicLesson } from '@/lib/types';
 import { PageHeader } from '@/components/PageHeader';
 import { Panel, PanelHeader } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
@@ -13,8 +13,8 @@ import { LinkButton } from '@/components/ui/LinkButton';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { FilterChip } from '@/components/ui/Tabs';
 import { SessionFrame } from '@/components/learn/SessionShell';
-import { ListenButton, letterOf } from '@/components/learn/MockQuestion';
 import { ToeicMaterial } from '@/components/learn/ToeicQuestion';
+import { ToeicReview } from '@/components/learn/ToeicReview';
 
 export interface ToeicSkillSummary {
   /** Số câu đúng, hoặc tổng điểm chấm được. */
@@ -37,6 +37,7 @@ export default function ToeicReport({
   answers,
   ratings,
   correct,
+  lessons = {},
 }: {
   attempt: MockAttempt;
   exam: MockExam;
@@ -47,6 +48,7 @@ export default function ToeicReport({
   answers: MockAnswers;
   ratings: Record<number, number[]>;
   correct: Record<number, boolean>;
+  lessons?: Record<number, ToeicLesson>;
 }) {
   const { lang, href } = useLanguage();
   const [marks, setMarks] = useState<Record<number, (number | undefined)[]>>(ratings);
@@ -195,47 +197,11 @@ export default function ToeicReport({
             subtitle={`${Object.values(correct).filter((ok) => !ok).length} câu sai hoặc bỏ trống.`}
             action={<FilterChip pressed={onlyWrong} onClick={() => setOnlyWrong((v) => !v)}>Chỉ câu sai</FilterChip>}
           />
-          <ul className="divide-line divide-y">
-            {machine.flatMap((part) => part.groups.map((group) => {
-              const items = group.items.filter((item) => !onlyWrong || !correct[item.no]);
-              if (items.length === 0) return null;
-              return (
-                <li key={group.items[0].no} className="space-y-4 px-5 py-5">
-                  <p className="text-xs text-soft">{part.label}</p>
-                  <ToeicMaterial of={group} mediaBase={exam.mediaBase} />
-                  <Heard source={group} mediaBase={exam.mediaBase} />
-                  {items.map((item) => (
-                    <div key={item.no} className="space-y-1.5">
-                      <p className="font-medium text-ink">
-                        <span className="mr-2 text-accent tabular-nums">{item.no}.</span>{item.prompt}
-                      </p>
-                      {/* Part 1 và 2: lời đọc nằm ở từng câu. Part 3, 4 thì chỉ là câu hỏi đọc lại, khỏi in. */}
-                      {!group.script && <Heard source={item} mediaBase={exam.mediaBase} />}
-                      <p className="text-sm text-soft">
-                        Bạn chọn: <span className={cn('font-medium', correct[item.no] ? 'text-[hsl(var(--good))]' : 'text-[hsl(var(--bad))]')}>{chosen(item, answers[item.no])}</span>
-                      </p>
-                      {!correct[item.no] && (
-                        <p className="text-sm text-soft">
-                          Đáp án: <span className="font-medium text-[hsl(var(--good))]">{chosen(item, item.answer as number)}</span>
-                        </p>
-                      )}
-                    </div>
-                  ))}
-                </li>
-              );
-            }))}
-          </ul>
+          <ToeicReview parts={machine} answers={answers} correct={correct} lessons={lessons} onlyWrong={onlyWrong} mediaBase={exam.mediaBase} />
         </Panel>
       )}
     </SessionFrame>
   );
-}
-
-function chosen(item: MockItem, value: number | string | undefined): string {
-  if (typeof value !== 'number') return 'bỏ trống';
-  const letter = letterOf(value);
-  const text = item.options?.[value]?.text;
-  return text && text !== letter ? `${letter}. ${text}` : letter;
 }
 
 function Asked({ group, item, mediaBase, number }: { group: MockGroup; item: MockItem; mediaBase: string; number: number }) {
@@ -246,19 +212,5 @@ function Asked({ group, item, mediaBase, number }: { group: MockGroup; item: Moc
       <p className="text-ink"><span className="mr-2 font-semibold text-accent tabular-nums">{number}.</span>{item.prompt}</p>
       {item.note && <p className="text-xs text-soft">{item.note}</p>}
     </>
-  );
-}
-
-function Heard({ source, mediaBase }: { source: MockStimulus; mediaBase: string }) {
-  if (!source.script) return null;
-  return (
-    <div className="space-y-2">
-      <ListenButton source={source} mediaBase={mediaBase} />
-      <div className="text-sm leading-relaxed text-ink">
-        {source.script.filter((line) => line.who !== 'N').map((line, i) => (
-          <p key={i}><span className="mr-1.5 text-soft">{line.who?.startsWith('W') ? 'Nữ' : 'Nam'}:</span>{line.text}</p>
-        ))}
-      </div>
-    </div>
   );
 }

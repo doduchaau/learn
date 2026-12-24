@@ -64,7 +64,7 @@ export default function MockExams({
       <PageHeader
         title={vi.nav.mock}
         description={lang === 'en'
-          ? 'Đề TOEIC đủ bốn kỹ năng từ tài liệu miễn phí của ETS, tính giờ như thi thật. Nghe – Đọc thang 10–990, Nói và Viết mỗi phần thang 0–200.'
+          ? 'Đề TOEIC từ tài liệu mẫu và sách của ETS, tính giờ như thi thật. Nghe – Đọc thang 10–990, Nói và Viết mỗi phần thang 0–200.'
           : `Làm trọn đề theo cấu trúc HSK 3.0, tính giờ như thi thật. Đạt khi được từ ${pass.total}/300 điểm và mỗi kỹ năng từ ${pass.skill} điểm.`}
       />
 

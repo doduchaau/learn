@@ -10,7 +10,9 @@ use Inertia\Response;
 use Modules\Core\Services\Learner;
 use Modules\Exam\Models\ExamAttempt;
 use Modules\Exam\Models\ExamTemplate;
+use Modules\Exam\Models\QuizAttempt;
 use Modules\Exam\Services\ExamPaper;
+use Modules\Exam\Services\ToeicQuiz;
 use Modules\Review\Services\LevelPath;
 
 /**
@@ -19,7 +21,7 @@ use Modules\Review\Services\LevelPath;
  */
 class ExamController extends Controller
 {
-    public function index(string $lang): Response
+    public function index(string $lang, ToeicQuiz $quiz): Response
     {
         return Inertia::render('Exam/Exam', [
             'title' => 'Đánh giá',
@@ -28,6 +30,13 @@ class ExamController extends Controller
             'attempts' => ExamAttempt::forUser(Learner::id(), $lang)->with('template')
                 ->orderByDesc('finished_at')->get()
                 ->map(fn (ExamAttempt $a) => $a->toPayload())->values(),
+            // Chỉ tiếng Anh có kho đề TOEIC để bốc.
+            'quiz' => $lang === 'en' ? [
+                'parts' => $quiz->parts(),
+                'sizes' => ToeicQuiz::SIZES,
+                'attempts' => QuizAttempt::forUser(Learner::id(), $lang)->latest('id')->limit(20)->get()
+                    ->map(fn (QuizAttempt $a) => $a->toPayload())->values(),
+            ] : null,
         ]);
     }
 

@@ -3,6 +3,16 @@
 use Illuminate\Support\Facades\Route;
 use Modules\Exam\Http\Controllers\ExamController;
 use Modules\Exam\Http\Controllers\MockExamController;
+use Modules\Exam\Http\Controllers\QuizController;
+
+// Đặt trước các route exam/{template} để "quiz" không bị nuốt mất.
+Route::middleware(['auth', 'lang'])->prefix('{lang}/exam/quiz')->name('quiz.')->controller(QuizController::class)->group(function () {
+    Route::post('/', 'start')->name('start');
+    Route::get('{quizAttempt}', 'run')->name('run')->whereNumber('quizAttempt');
+    Route::patch('{quizAttempt}', 'save')->name('save')->whereNumber('quizAttempt');
+    Route::post('{quizAttempt}', 'submit')->name('submit')->whereNumber('quizAttempt');
+    Route::get('{quizAttempt}/report', 'report')->name('report')->whereNumber('quizAttempt');
+});
 
 Route::middleware(['auth', 'lang'])->prefix('{lang}')->name('exam.')->group(function () {
     Route::get('exam', [ExamController::class, 'index'])->name('index');

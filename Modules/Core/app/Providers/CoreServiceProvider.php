@@ -30,6 +30,8 @@ class CoreServiceProvider extends ModuleServiceProvider
     protected array $commands = [
         \Modules\Core\Console\TaoNguoiHoc::class,
         \Modules\Core\Console\SaoLuu::class,
+        \Modules\Core\Console\DongGoi::class,
+        \Modules\Core\Console\MoGoi::class,
     ];
 
     /**

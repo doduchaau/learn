@@ -14,6 +14,7 @@ const SOURCES = [
   { name: 'ipa-dict', use: 'Phiên âm tiếng Anh (Anh–Mỹ)', license: 'MIT', url: 'https://github.com/open-dict-data/ipa-dict' },
   { name: 'Octanove Vocabulary Profile', use: 'Từ tiếng Anh C1–C2', license: 'CC BY-SA 4.0', url: 'https://github.com/openlanguageprofiles/olp-en-cefrj' },
   { name: 'ETS · TOEIC Listening & Reading', use: 'Đề thi thử TOEIC Nghe – Đọc 200 câu, đáp án và lời thoại (A Complete Practice Test developed by ETS)', license: '© 2017 ETS · chỉ dùng cá nhân', url: 'https://www.hau.gr/en-us/exams/support/individuals/educational-testing-service-ets/free-preparation-material' },
+  { name: 'ETS · TOEIC 2026 (sách)', use: 'Mười đề thi thử TOEIC Nghe – Đọc kèm băng nghe, đáp án và lời thoại, lấy từ bản quét sách của chủ dự án', license: '© ETS · chỉ dùng cá nhân', url: 'https://www.ets.org/toeic.html' },
   { name: 'ETS · TOEIC Speaking & Writing', use: 'Đề thi thử TOEIC Nói – Viết và thang chấm, có tóm lược sang tiếng Việt', license: '© 2025 ETS · chỉ dùng cá nhân', url: 'https://www.ets.org/toeic/test-takers/prepare.html' },
   { name: 'Tatoeba', use: 'Câu ví dụ kèm bản dịch; mỗi câu ghi số hiệu câu gốc. Bài đọc hiểu, ngữ pháp và một phần câu ví dụ là tự soạn', license: 'CC BY 2.0 FR', url: 'https://tatoeba.org' },
   { name: 'Hanzi Writer', use: 'Dữ liệu thứ tự nét', license: 'Mã nguồn mở', url: 'https://hanziwriter.org' },
@@ -53,7 +54,7 @@ export default function Sources() {
       </ul>
       <Callout tone="info" className="mt-4">
         Nghĩa tiếng Việt là bản nháp, lấy từ từ điển mở hoặc dịch bằng AI, rồi duyệt dần trong lúc học. Từ chưa duyệt có nhãn{' '}
-        <Badge tone="warn">Chưa duyệt</Badge>. Đề HSK tự soạn theo cấu trúc. Đề TOEIC là tài liệu mẫu miễn phí của ETS, tải thẳng về máy này và chỉ xem được khi đăng nhập.
+        <Badge tone="warn">Chưa duyệt</Badge>. Đề HSK tự soạn theo cấu trúc. Đề TOEIC là tài liệu mẫu miễn phí của ETS và bộ sách ETS 2026, lưu trên máy này và chỉ xem được khi đăng nhập.
       </Callout>
     </>
   );

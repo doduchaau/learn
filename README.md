@@ -326,8 +326,36 @@ Cấu trúc và thời gian nằm ở `ToeicBlueprint`, cách tính điểm ở 
   biên ±25. Nói, Viết (0–200) lấy điểm tự chấm quy theo tỷ lệ.
 - **Băng nghe.** Không có mp3 thì trình duyệt đọc lời thoại, nghỉ đúng số giây trong đề. Băng thật tải tay ở trang của
   Hellenic American University (link ở trang Nguồn dữ liệu).
+  Bộ ETS 2026 (mười đề từ sách, không nằm trong git) có cách làm và cách sửa ở `KE-HOACH-TOEIC-2026.md`.
+  Đề có mp3 riêng cho từng câu, từng nhóm (`audio` ở câu hoặc nhóm) thì phòng thi phát lần lượt; đoạn nào thiếu mp3 thì máy đọc lời thoại.
 - **Ghi âm** cần micro và trang mở bằng `localhost` hoặc https. Bản ghi nằm ở `storage/app/private/ghi-am`; `hoc:sao-luu` không sao lưu chúng.
 - Lệnh nhập cần Windows 10 trở lên (cắt hình bằng bộ đọc PDF của Windows) và Git for Windows (có `pdftotext`).
+
+## Mang dữ liệu sang máy khác bằng git
+
+Đề TOEIC, băng nghe, lời giải và tiến độ học được gói thành các file **mã hoá** trong `database/goi`, commit như mã nguồn.
+Mã hoá vì đây là nội dung sách và dữ liệu cá nhân. Chỉ khoá `GOI_KHOA` trong `.env` là không đi theo git: cất nó
+trong trình quản lý mật khẩu, mất khoá là không mở được gói.
+
+```bash
+# Máy đang dùng, trước khi commit
+php artisan hoc:dong-goi
+
+# Máy mới
+git clone <repo> && cd learn
+composer setup                # cài gói, tạo .env và cơ sở dữ liệu
+php artisan hoc:mo-goi        # hỏi khoá một lần, rồi nhớ trong .env
+npm run hanzi
+
+# Những lần sau, trên máy kia
+git pull && php artisan hoc:mo-goi
+```
+
+- Mỗi đề một gói khoảng 47 MB, chỉ ghi lại khi đề đó đổi. Gói dữ liệu học khoảng 7 MB và đổi mỗi lần học, nên chỉ
+  đóng gói khi sắp chuyển máy: mỗi lần commit là repo lớn thêm 7 MB.
+- Dữ liệu học được **thay cả bộ, không gộp**. Hai lệnh đều từ chối ghi đè bản có lần học mới hơn, trừ khi thêm
+  `--ghi-de`; `hoc:mo-goi` luôn sao lưu trước khi thay. Học xen kẽ hai máy mà quên chuyển thì mất phần học ở máy cũ hơn.
+- Chỉ gói cơ sở dữ liệu SQLite. Không gói bản ghi âm, ảnh trang sách và bốn file gốc.
 
 ## Sao lưu
 

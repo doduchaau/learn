@@ -6,6 +6,9 @@
 *.md diff=markdown
 *.php diff=php
 
+# Gói dữ liệu mã hoá: không so khác biệt, không đổi xuống dòng.
+*.goi binary -delta
+
 /.github export-ignore
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore

@@ -4,6 +4,7 @@ namespace Modules\Exam\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Modules\Exam\Services\Blueprints;
 
 class MockExam extends Model
@@ -15,6 +16,11 @@ class MockExam extends Model
     protected function casts(): array
     {
         return ['content' => 'array', 'is_sample' => 'boolean'];
+    }
+
+    public function lessons(): HasMany
+    {
+        return $this->hasMany(ToeicLesson::class);
     }
 
     public function scopeLanguage(Builder $query, string $language): Builder

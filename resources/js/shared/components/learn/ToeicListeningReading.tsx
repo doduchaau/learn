@@ -4,7 +4,7 @@ import { playScript } from '@/lib/examVoice';
 import { clockFromSeconds } from '@/lib/format';
 import { lacksVoice } from '@/lib/speech';
 import { useMockAttempt, useSecondsUntil } from '@/lib/useMockAttempt';
-import type { MockAnswers, MockContent, MockExam } from '@/lib/types';
+import type { MockAnswers, MockContent, MockExam, MockGroup, MockStimulus } from '@/lib/types';
 import { PageHeader } from '@/components/PageHeader';
 import { Panel } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
@@ -19,17 +19,27 @@ const SOUND_CHECK = [{ who: 'W-Am', text: 'This is a sound check. If you can hea
 /** Chỗ đang làm dở, để tải lại trang không phải nghe lại từ đầu mà cũng không quay lui được. */
 interface Progress {
   playing: number;
+  /** Đoạn thứ mấy trong nhóm đang nghe, khi từng câu có băng riêng. */
+  clip: number;
+  /** Giây thứ mấy của file đang phát. */
   audioAt: number;
   readingEnds: number | null;
 }
 
 function readProgress(key: string): Progress {
-  const empty = { playing: 0, audioAt: 0, readingEnds: null };
+  const empty = { playing: 0, clip: 0, audioAt: 0, readingEnds: null };
   try {
     return { ...empty, ...(JSON.parse(window.localStorage.getItem(key) ?? '{}') as Partial<Progress>) };
   } catch {
     return empty;
   }
+}
+
+/** Những đoạn phải phát của một nhóm, theo thứ tự. Nhóm có băng riêng thì băng đó đã gồm cả câu hỏi. */
+function clipsOf(group: MockGroup): MockStimulus[] {
+  if (group.audio) return [group];
+  const clips = [group, ...group.items].filter((source) => source.audio || source.script);
+  return clips.length > 0 ? clips : [{}];
 }
 
 /**
@@ -57,6 +67,8 @@ export function ToeicListeningReading({
   const [started, setStarted] = useState(false);
   const [index, setIndex] = useState(progress.readingEnds === null ? progress.playing : 0);
   const [confirming, setConfirming] = useState(false);
+  const [broken, setBroken] = useState(false);
+  const [tries, setTries] = useState(0);
   const stopSample = useRef<() => void>(() => {});
 
   useEffect(() => window.localStorage.setItem(storageKey, JSON.stringify(progress)), [storageKey, progress]);
@@ -80,16 +92,30 @@ export function ToeicListeningReading({
     window.scrollTo({ top: 0 });
   }, []);
 
-  // Không có băng thật thì máy đọc lần lượt từng nhóm câu.
+  // Đề có một băng chung thì phát băng đó; không thì phát lần lượt từng đoạn, đoạn nào thiếu file thì máy đọc.
+  const clips = reading || content.audio ? [] : clipsOf(pages[progress.playing].group);
+  const clip: MockStimulus | undefined = clips[progress.clip];
+  const file = reading ? undefined : content.audio ?? clip?.audio;
+  const lines = file ? undefined : clip?.script;
+
+  const nextClip = useCallback(() => {
+    setBroken(false);
+    if (content.audio) {
+      startReading();
+    } else if (progress.clip < clips.length - 1) {
+      setProgress((p) => ({ ...p, clip: p.clip + 1, audioAt: 0 }));
+    } else if (progress.playing < pages.length - 1) {
+      setProgress((p) => ({ ...p, playing: p.playing + 1, clip: 0, audioAt: 0 }));
+      setIndex(progress.playing + 1);
+    } else {
+      startReading();
+    }
+  }, [content.audio, clips.length, pages.length, progress.clip, progress.playing, startReading]);
+
   useEffect(() => {
-    if (!started || reading || content.audio) return;
-    const { group } = pages[progress.playing];
-    setIndex(progress.playing);
-    return playScript([...(group.script ?? []), ...group.items.flatMap((item) => item.script ?? [])], () => {
-      if (progress.playing === pages.length - 1) startReading();
-      else setProgress((p) => ({ ...p, playing: p.playing + 1 }));
-    });
-  }, [started, reading, content.audio, pages, progress.playing, startReading]);
+    if (!started || reading || file) return;
+    return playScript(lines ?? [], nextClip);
+  }, [started, reading, file, lines, nextClip]);
 
   useEffect(() => () => stopSample.current(), []);
 
@@ -99,7 +125,8 @@ export function ToeicListeningReading({
   }, [left === 0]);
 
   if (!reading && !started) {
-    const silent = !content.audio && lacksVoice('en');
+    const needsVoice = !content.audio && pages.some(({ group }) => clipsOf(group).some((source) => !source.audio));
+    const silent = needsVoice && lacksVoice('en');
     return (
       <SessionFrame>
         <PageHeader title={exam.title} description="Nghe 45 phút, sau đó Đọc 75 phút." />
@@ -108,17 +135,17 @@ export function ToeicListeningReading({
             <li>Băng nghe chạy liên tục và <strong>chỉ phát một lần</strong>. Không tạm dừng, không nghe lại.</li>
             <li>Hết phần Nghe sẽ tự sang phần Đọc và không quay lại được.</li>
             <li>Chọn sai không bị trừ điểm, nên đừng bỏ trống câu nào.</li>
-            {!content.audio && <li>Đề này chưa có băng thật: máy đọc nguyên lời thoại của ETS, giọng tuỳ trình duyệt. Edge có nhiều giọng tự nhiên nhất.</li>}
+            {needsVoice && <li>Đề này chưa có đủ băng thật: máy đọc nguyên lời thoại của ETS, giọng tuỳ trình duyệt. Edge có nhiều giọng tự nhiên nhất.</li>}
           </ul>
           {silent && (
             <Callout tone="bad" role="alert">Trình duyệt này không có giọng đọc tiếng Anh. Hãy mở bằng Edge hoặc Chrome, nếu không sẽ mất phần Nghe.</Callout>
           )}
           <div className="flex flex-wrap gap-2">
-            {!content.audio && !silent && (
+            {needsVoice && !silent && (
               <Button variant="secondary" onClick={() => { stopSample.current = playScript(SOUND_CHECK, () => {}); }}>Thử loa</Button>
             )}
             <Button onClick={() => { stopSample.current(); setStarted(true); }}>
-              {progress.playing > 0 || progress.audioAt > 0 ? 'Nghe tiếp' : 'Bắt đầu phần Nghe'}
+              {progress.playing > 0 || progress.clip > 0 || progress.audioAt > 0 ? 'Nghe tiếp' : 'Bắt đầu phần Nghe'}
             </Button>
           </div>
         </Panel>
@@ -143,17 +170,29 @@ export function ToeicListeningReading({
         </Badge>
       </div>
 
-      {!reading && content.audio && (
+      {broken && !reading && (
+        <Callout tone="bad" role="alert" className="mb-4" title="Không phát được băng nghe">
+          <p>Kiểm tra mạng hoặc file âm thanh rồi thử lại. Bỏ qua thì không nghe lại đoạn này được nữa.</p>
+          <div className="mt-3 flex gap-2">
+            <Button size="sm" onClick={() => { setBroken(false); setTries((n) => n + 1); }}>Thử lại</Button>
+            <Button size="sm" variant="secondary" onClick={nextClip}>Bỏ qua đoạn này</Button>
+          </div>
+        </Callout>
+      )}
+
+      {file && (
         <audio
+          key={`${progress.playing}-${progress.clip}-${tries}`}
           autoPlay
-          src={exam.mediaBase + encodeURIComponent(content.audio)}
+          src={exam.mediaBase + encodeURIComponent(file)}
           aria-label="Băng nghe"
           onLoadedMetadata={(e) => { e.currentTarget.currentTime = progress.audioAt; }}
           onTimeUpdate={(e) => {
             const at = Math.floor(e.currentTarget.currentTime);
             if (at >= progress.audioAt + 5) setProgress((p) => ({ ...p, audioAt: at }));
           }}
-          onEnded={startReading}
+          onEnded={nextClip}
+          onError={() => setBroken(true)}
         />
       )}
 

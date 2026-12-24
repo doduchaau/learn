@@ -53,8 +53,11 @@ class NhapDe extends Command
 
         ['content' => $content, 'errors' => $errors, 'media' => $media, 'count' => $count] = MockPaper::read((array) $raw);
         $folder = dirname($file);
-        foreach ($media as $name) {
-            if (! is_file("$folder/$name")) {
+        $target = Blueprints::mediaFolder((string) ($raw['level'] ?? ''), (string) ($raw['slug'] ?? ''));
+        // File đã nhập từ trước thì khỏi cần để bản thứ hai cạnh file đề.
+        $missing = array_filter($media, fn (string $name) => ! is_file("$folder/$name"));
+        foreach ($missing as $name) {
+            if (! is_file("$target/$name")) {
                 $errors[] = "Thiếu file $name bên cạnh file đề.";
             }
         }
@@ -66,9 +69,8 @@ class NhapDe extends Command
         }
 
         if ($media !== []) {
-            $target = Blueprints::mediaFolder($raw['level'], $raw['slug']);
             File::ensureDirectoryExists($target);
-            foreach ($media as $name) {
+            foreach (array_diff($media, $missing) as $name) {
                 File::copy("$folder/$name", "$target/$name");
             }
         }

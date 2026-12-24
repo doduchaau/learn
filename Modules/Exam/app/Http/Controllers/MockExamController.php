@@ -211,6 +211,7 @@ class MockExamController extends Controller
             'answers' => (object) $attempt->answers,
             'ratings' => (object) $attempt->self_scores,
             'correct' => (object) $this->correct($attempt),
+            'lessons' => (object) $attempt->exam->lessons->pluck('body', 'no')->all(),
         ]);
     }
 

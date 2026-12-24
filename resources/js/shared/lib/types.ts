@@ -355,6 +355,8 @@ export interface MockOption {
 
 export interface MockItem extends MockStimulus {
   no: number;
+  /** Số câu ở đề gốc, đi cùng `origin` của nhóm. */
+  originNo?: number;
   prompt?: string;
   options?: MockOption[];
   /** Ba trường dưới chỉ có sau khi nộp bài. */
@@ -366,6 +368,8 @@ export interface MockItem extends MockStimulus {
 export interface MockGroup extends MockStimulus {
   /** Danh sách lựa chọn dùng chung cho cả nhóm. */
   options?: MockOption[];
+  /** Đề gốc của nhóm, chỉ có ở bài bốc ngẫu nhiên từ nhiều đề. */
+  origin?: { examId: number; title: string; mediaBase: string };
   items: MockItem[];
 }
 
@@ -427,3 +431,37 @@ export interface MockAttempt {
 }
 
 export type MockAnswers = Record<number, number | string>;
+
+/** Lời giải một câu TOEIC. Chỉ gửi xuống sau khi nộp bài. */
+export interface ToeicLesson {
+  /** Điểm kiến thức, ví dụ "Từ loại · trạng từ". */
+  topic: string;
+  translation: string;
+  structure?: string;
+  why: string;
+  /** Thứ tự phương án => vì sao sai. */
+  wrong: Record<number, string>;
+  /** Một câu giải chung cho các phương án sai, khi không tách từng phương án. */
+  others?: string;
+  vocab: { word: string; meaning: string }[];
+  /** Tóm tắt bài nghe, bài đọc; nằm ở câu đầu của nhóm. */
+  passage?: string;
+}
+
+export interface QuizPart {
+  key: string;
+  label: string;
+  skill: MockSkill;
+  count: number;
+}
+
+export interface QuizAttempt {
+  id: number;
+  parts: string[];
+  correct: number | null;
+  total: number;
+  answered: number;
+  startedAt: string;
+  /** null: còn đang làm. */
+  finishedAt: string | null;
+}

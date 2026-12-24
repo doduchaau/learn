@@ -13,4 +13,11 @@ return [
         // Tham số thêm cho mysqldump, cách nhau bằng dấu cách.
         'mysqldump_options' => env('MYSQLDUMP_OPTIONS', ''),
     ],
+
+    // Gói dữ liệu mã hoá đi theo git (`hoc:dong-goi`, `hoc:mo-goi`).
+    'pack' => [
+        'path' => database_path('goi'),
+        'root' => storage_path('app/private'),
+        'key' => env('GOI_KHOA'),
+    ],
 ];

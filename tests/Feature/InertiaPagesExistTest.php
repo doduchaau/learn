@@ -36,6 +36,12 @@ class InertiaPagesExistTest extends TestCase
             'started_at' => now(), 'expires_at' => now()->addHour(), 'finished_at' => $finishedAt,
         ])->id)->all();
 
+        // Bài luyện TOEIC cũng có hai trang như vậy.
+        [$quizRunning, $quizFinished] = collect([null, now()])->map(fn ($finishedAt) => \Modules\Exam\Models\QuizAttempt::create([
+            'user_id' => $this->learner()->id, 'language' => 'zh', 'content' => $mockExam->content, 'question_keys' => [],
+            'answers' => [], 'correct' => 0, 'total' => 1, 'finished_at' => $finishedAt,
+        ])->id)->all();
+
         $paths = collect(Route::getRoutes()->getRoutes())
             // Chỉ trang xem được; route gửi dữ liệu (PATCH) không trả trang Inertia.
             ->filter(fn ($route) => in_array('GET', $route->methods(), true))
@@ -45,8 +51,8 @@ class InertiaPagesExistTest extends TestCase
             // Trang đăng nhập chỉ mở khi chưa đăng nhập, kiểm riêng ở LanguageRoutingTest.
             ->filter(fn (string $uri) => str_starts_with($uri, '{lang}/'))
             ->map(fn (string $uri) => '/'.str_replace(
-                ['{lang}', '{template}', '{attempt}', '{mockAttempt}/report', '{mockAttempt}'],
-                ['zh', (string) $template->id, (string) $attempt->id, "$finished/report", (string) $running],
+                ['{lang}', '{template}', '{attempt}', '{mockAttempt}/report', '{mockAttempt}', '{quizAttempt}/report', '{quizAttempt}'],
+                ['zh', (string) $template->id, (string) $attempt->id, "$finished/report", (string) $running, "$quizFinished/report", (string) $quizRunning],
                 $uri,
             ))
             ->unique();

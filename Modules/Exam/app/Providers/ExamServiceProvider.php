@@ -24,6 +24,7 @@ class ExamServiceProvider extends ModuleServiceProvider
      */
     protected array $commands = [
         \Modules\Exam\Console\NhapDe::class,
+        \Modules\Exam\Console\NhapGiaiThich::class,
         \Modules\Exam\Console\NhapToeic::class,
     ];
 

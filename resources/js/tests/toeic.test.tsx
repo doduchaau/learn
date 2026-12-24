@@ -78,6 +78,78 @@ describe('Phòng thi TOEIC Nghe – Đọc', () => {
   });
 });
 
+describe('Phòng thi TOEIC có mp3 cho từng câu, từng nhóm', () => {
+  const cut = structuredClone(lr);
+  cut.parts[0].groups = [
+    { items: [{ no: 1, options: abc, audio: 'cau-1.mp3' }] },
+    { audio: 'nhom 2.mp3', items: [{ no: 2, options: abc }, { no: 3, options: abc }] },
+    { items: [{ no: 4, options: abc, audio: 'cau-4.mp3' }, { no: 5, options: abc, script: [{ who: 'M-Cn', text: 'Who is he?', pause: 5 }] }] },
+  ];
+  cut.parts[1].groups[0].items[0].no = 6;
+
+  const tape = () => screen.getByLabelText<HTMLAudioElement>('Băng nghe');
+  const begin = (name = 'Bắt đầu phần Nghe') => fireEvent.click(screen.getByRole('button', { name }));
+
+  it('phát lần lượt từng đoạn, đoạn thiếu file thì máy đọc, hết thì sang phần Đọc', () => {
+    room(cut);
+    begin();
+    expect(tape()).toHaveAttribute('src', '/en/mock/media/ets/cau-1.mp3');
+    fireEvent.ended(tape());
+    expect(tape()).toHaveAttribute('src', '/en/mock/media/ets/nhom%202.mp3');
+    expect(screen.getByText('Đang nghe câu 2–3')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Câu 3: A' })).toBeInTheDocument();
+    fireEvent.ended(tape());
+    expect(tape()).toHaveAttribute('src', '/en/mock/media/ets/cau-4.mp3');
+    expect(window.speechSynthesis.speak).not.toHaveBeenCalled();
+    fireEvent.ended(tape());
+    expect(screen.queryByLabelText('Băng nghe')).not.toBeInTheDocument();
+    expect(window.speechSynthesis.speak).toHaveBeenCalledTimes(1);
+    act(() => { vi.advanceTimersByTime(5200); });
+    expect(screen.getByText('Phần Đọc còn 75:00')).toBeInTheDocument();
+  });
+
+  it('đang nghe mà trả lời hay lật trang thì băng không bị phát lại', () => {
+    room(cut);
+    begin();
+    const first = tape();
+    fireEvent.click(screen.getByRole('button', { name: 'Câu 1: B' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Trang sau' }));
+    expect(tape()).toBe(first);
+    expect(screen.getByText('Đang nghe câu 1')).toBeInTheDocument();
+  });
+
+  it('tải lại trang thì nghe tiếp đúng đoạn, đúng giây; đoạn sau bắt đầu từ 0', () => {
+    const view = room(cut);
+    begin();
+    fireEvent.ended(tape());
+    tape().currentTime = 12;
+    fireEvent.timeUpdate(tape());
+    view.unmount();
+    room(cut);
+    begin('Nghe tiếp');
+    expect(tape()).toHaveAttribute('src', '/en/mock/media/ets/nhom%202.mp3');
+    fireEvent.loadedMetadata(tape());
+    expect(tape().currentTime).toBe(12);
+    fireEvent.ended(tape());
+    fireEvent.loadedMetadata(tape());
+    expect(tape().currentTime).toBe(0);
+  });
+
+  it('file hỏng thì báo lỗi, cho thử lại hoặc bỏ qua chứ không đứng im', () => {
+    room(cut);
+    begin();
+    const failed = tape();
+    fireEvent.error(failed);
+    fireEvent.click(within(screen.getByRole('alert')).getByRole('button', { name: 'Thử lại' }));
+    expect(tape()).not.toBe(failed);
+    expect(tape()).toHaveAttribute('src', '/en/mock/media/ets/cau-1.mp3');
+    fireEvent.error(tape());
+    fireEvent.click(screen.getByRole('button', { name: 'Bỏ qua đoạn này' }));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(tape()).toHaveAttribute('src', '/en/mock/media/ets/nhom%202.mp3');
+  });
+});
+
 describe('Phòng thi TOEIC Nói – Viết', () => {
   it('ghi âm đúng giờ, gửi lên server rồi mới sang phần Viết', async () => {
     const upload = vi.fn().mockResolvedValue({ ok: true });
@@ -142,6 +214,22 @@ describe('Bảng điểm TOEIC', () => {
     expect(screen.getByText('B. works')).toBeInTheDocument();
     expect(screen.queryByText('Where is it?')).not.toBeInTheDocument();
     expect(screen.getByText('Who is he?')).toBeInTheDocument();
+  });
+
+  it('câu chỉ có mp3, không có lời thoại, vẫn nghe lại được; băng của nhóm chỉ hiện một lần', () => {
+    const graded = structuredClone(lr);
+    graded.parts[0].groups = [
+      { items: [{ no: 1, options: abc, answer: 0, audio: 'cau-1.mp3' }] },
+      { audio: 'nhom-2.mp3', items: [{ no: 2, options: abc, answer: 1 }] },
+    ];
+    renderAt('/en/mock/attempts/9/report', (
+      <ToeicReport
+        attempt={attempt} exam={exam} content={graded} answers={{}} ratings={{}} rubrics={{}}
+        skills={{ listening: 'Nghe', reading: 'Đọc', speaking: 'Nói', writing: 'Viết' }} correct={{ 1: false, 2: false, 3: true }}
+        summary={{ listening: { earned: 0, possible: 100, max: 495, low: 5, high: 30, level: 'CEFR A1' } }}
+      />
+    ));
+    expect(screen.getAllByRole('button', { name: /nghe/i })).toHaveLength(2);
   });
 
   it('câu đọc to phải chấm đủ hai tiêu chí mới lưu được', () => {
